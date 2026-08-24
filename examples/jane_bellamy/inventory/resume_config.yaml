@@ -1,0 +1,50 @@
+# examples/jane_bellamy/inventory/resume_config.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+# Same competition calibration as Joe's file: 6 candidates per chapter
+# against a 5-bullet cap, for every family.
+
+story_cluster_defaults:
+  max_per_cluster: 1
+
+chapter_multipliers:
+
+  veterinary_operations:
+    crestline_animal_hospital:
+      multiplier: 1.25
+      min_if_included: 2
+      max_bullets: 5
+      include_threshold: 55
+      bullet_min_score: 50
+    northgate_specialty_emergency:
+      multiplier: 0.85
+      min_if_included: 1
+      max_bullets: 5
+      include_threshold: 50
+      bullet_min_score: 50
+    independent_clinical_projects:
+      multiplier: 1.00
+      min_if_included: 1
+      max_bullets: 5
+      include_threshold: 50
+      bullet_min_score: 50
+
+  veterinary_clinical_care:
+    crestline_animal_hospital:
+      multiplier: 0.85
+      min_if_included: 1
+      max_bullets: 5
+      include_threshold: 50
+      bullet_min_score: 50
+    northgate_specialty_emergency:
+      multiplier: 1.25
+      min_if_included: 2
+      max_bullets: 5
+      include_threshold: 55
+      bullet_min_score: 50
+    independent_clinical_projects:
+      multiplier: 0.90
+      min_if_included: 1
+      max_bullets: 5
+      include_threshold: 50
+      bullet_min_score: 50

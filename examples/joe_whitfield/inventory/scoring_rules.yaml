@@ -1,0 +1,42 @@
+# examples/joe_whitfield/inventory/scoring_rules.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+# Per-user salary calibration only — fit_category thresholds/formula stay
+# in the global config.
+
+salary_bands:
+  - label: near_disqualifying
+    min_salary: 0
+    max_salary: 64999
+    score: 10
+    note: Below floor. Only consider if strategic value is exceptional.
+
+  - label: resume_builder
+    min_salary: 65000
+    max_salary: 74999
+    score: 35
+    note: Acceptable floor. Low score reflects compensation sacrifice.
+
+  - label: acceptable
+    min_salary: 75000
+    max_salary: 89999
+    score: 60
+    note: Comfortable minimum range.
+
+  - label: good
+    min_salary: 90000
+    max_salary: 104999
+    score: 80
+    note: Good compensation for target roles.
+
+  - label: strong
+    min_salary: 105000
+    max_salary: 119999
+    score: 90
+    note: Strong compensation.
+
+  - label: excellent
+    min_salary: 120000
+    max_salary: 999999
+    score: 100
+    note: Excellent compensation.

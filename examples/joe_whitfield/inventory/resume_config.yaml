@@ -1,0 +1,54 @@
+# examples/joe_whitfield/inventory/resume_config.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+#
+# Chapter multipliers and slot constraints per role family. Each chapter has
+# 6 candidate fact-sections against a max_bullets cap of 5 — deliberately
+# more candidates than slots in every chapter, for every family, so real
+# scoring competition happens regardless of which role family a JD
+# classifies into.
+
+story_cluster_defaults:
+  max_per_cluster: 1
+
+chapter_multipliers:
+
+  business_operations:
+    fulfillment_ops:
+      multiplier: 1.25
+      min_if_included: 2
+      max_bullets: 5
+      include_threshold: 55
+      bullet_min_score: 50
+    program_coordination:
+      multiplier: 0.85
+      min_if_included: 1
+      max_bullets: 5
+      include_threshold: 50
+      bullet_min_score: 50
+    analytics_projects:
+      multiplier: 1.00
+      min_if_included: 1
+      max_bullets: 5
+      include_threshold: 50
+      bullet_min_score: 50
+
+  program_operations:
+    fulfillment_ops:
+      multiplier: 0.85
+      min_if_included: 1
+      max_bullets: 5
+      include_threshold: 50
+      bullet_min_score: 50
+    program_coordination:
+      multiplier: 1.25
+      min_if_included: 2
+      max_bullets: 5
+      include_threshold: 55
+      bullet_min_score: 50
+    analytics_projects:
+      multiplier: 0.90
+      min_if_included: 1
+      max_bullets: 5
+      include_threshold: 50
+      bullet_min_score: 50

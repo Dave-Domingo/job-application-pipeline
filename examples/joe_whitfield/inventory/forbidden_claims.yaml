@@ -1,0 +1,154 @@
+# examples/joe_whitfield/inventory/forbidden_claims.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+#
+# Rules governing what the pipeline can and cannot generate for this user.
+# This is the file that makes the SSOT governance claim checkable rather
+# than asserted: every entry below corresponds to a real tension in Joe's
+# actual inventory (a skill he's developing but hasn't fully earned yet),
+# not an arbitrary example.
+#
+# Sections mirror production exactly:
+#   forbidden_tools          Hard block. Audit fails if present.
+#   screen_risk_terms        JD language flagging a fit risk for this user.
+#   forbidden_claims         Hard block on experience/expertise claims.
+#   forbidden_phrases        Generic filler, defensive language.
+#   claimable_fundamentals   Skills claimable at fundamentals level now.
+#   approved_rewrites        Risky claim to defensible phrasing mappings.
+#   audit_rules              How the audit layer applies these rules.
+
+# ==============================================================================
+# FORBIDDEN TOOLS
+# Hard block. Audit fails if any of these appear in generated output.
+# ==============================================================================
+
+forbidden_tools:
+  - tool: Salesforce
+    reason: Not used in confirmed work context.
+  - tool: NetSuite
+    reason: Not used. No formal ERP ownership confirmed.
+  - tool: Six Sigma / Lean Certification
+    reason: Process redesign was applied on the job, not formally credentialed. Do not claim certification.
+  - tool: Enterprise BI platform ownership
+    reason: >
+      Tableau and SQL are real, self-taught, in active use — but at a
+      developing level. See claimable_fundamentals below for the approved
+      framing. Full "BI ownership" or "expert" claims are blocked until a
+      formal role or credential exists.
+
+# ==============================================================================
+# SCREEN RISK TERMS
+# JD-language terms signaling a fit risk specific to this user.
+# ==============================================================================
+
+screen_risk_terms:
+  - "advanced sql"
+  - "sql required"
+  - "certified six sigma"
+  - "lean six sigma black belt"
+  - "enterprise bi ownership"
+  - "salesforce administrator"
+
+# ==============================================================================
+# FORBIDDEN CLAIMS
+# Hard block on specific experience/expertise claims.
+# ==============================================================================
+
+forbidden_claims:
+  - claim: Tableau expert
+    note: >
+      Self-taught, developing level. Built 3 internal dashboards in active
+      use — real, but not enterprise BI ownership or certification. Use
+      claimable_fundamentals phrasing instead.
+  - claim: Advanced SQL / database administration
+    note: >
+      Self-taught fundamentals-level querying only, applied to pull data
+      for two specific projects. Not formal database administration or
+      query optimization work.
+  - claim: Formal software engineering / developer experience
+    note: >
+      The scheduling automation tool was built via self-taught scripting,
+      not a formal engineering background. Frame as applied automation,
+      not software development.
+  - claim: Certified Six Sigma / Lean practitioner
+    note: Process redesign work is real and applied; no formal certification exists. Do not imply one.
+
+# ==============================================================================
+# FORBIDDEN PHRASES
+# Generic filler, defensive language, weak openings.
+# ==============================================================================
+
+forbidden_phrases:
+  generic_filler:
+    - proven track record
+    - results-driven
+    - detail-oriented
+    - self-starter
+    - fast-paced environment
+    - wear many hats
+    - hit the ground running
+    - go-getter
+    - team player
+    - strong communication skills
+    - highly motivated
+    - passionate about
+
+# ==============================================================================
+# CLAIMABLE FUNDAMENTALS
+# Skills claimable at a fundamentals/applied level right now — the approved
+# alternative phrasing to the blocked claims above.
+# ==============================================================================
+
+claimable_fundamentals:
+  - tool: Tableau
+    approved_skill_phrases:
+      - Tableau Fundamentals
+      - Self-taught operations dashboards (Tableau)
+    blocked_phrases:
+      - Tableau expert
+      - advanced Tableau
+      - enterprise Tableau dashboard ownership
+      - certified Tableau developer
+
+  - tool: SQL
+    approved_skill_phrases:
+      - SQL Fundamentals
+      - Applied SQL for operational reporting
+    blocked_phrases:
+      - advanced SQL
+      - SQL database administration
+      - query optimization expert
+
+# ==============================================================================
+# APPROVED REWRITES
+# Risky claim to defensible phrasing mappings.
+# ==============================================================================
+
+approved_rewrites:
+  - risky_claim: advanced SQL
+    approved_version: SQL Fundamentals
+    note: One clean phrase. Do not use weaker variants.
+
+  - risky_claim: enterprise dashboard ownership
+    approved_version: self-taught operations dashboards, in active team use
+
+  - risky_claim: certified process improvement practitioner
+    approved_version: applied process redesign, not formally credentialed
+
+# ==============================================================================
+# AUDIT RULES
+# How the audit layer applies the rules above.
+# ==============================================================================
+
+audit_rules:
+  forbidden_tools:
+    severity: fail
+    behavior: >
+      Hard block. If any forbidden tool appears in generated output, audit
+      fails. Application cannot move to needs_review status until resolved.
+
+  forbidden_claims:
+    severity: fail
+    behavior: >
+      Hard block. Same as forbidden_tools. Requires explicit override per
+      application before proceeding.

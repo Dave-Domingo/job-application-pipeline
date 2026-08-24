@@ -1,0 +1,263 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  padding: 1.5rem 2rem;
+  box-sizing: border-box;
+}
+
+.heading {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 1.25rem;
+}
+
+.board {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+  overflow-x: auto;
+  align-items: flex-start;
+}
+
+.column {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  min-width: 220px;
+  max-width: 260px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  transition: border-color 0.15s;
+}
+
+.columnOver {
+  border-color: #6366f1;
+}
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  border-bottom: 1px solid #334155;
+}
+
+.count {
+  background: #334155;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.75rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  border-color: #6366f1;
+}
+
+.dragging {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0.9;
+  cursor: grabbing;
+}
+
+.cardCompany {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.cardRole {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+.cardSalary {
+  font-size: 0.75rem;
+  color: #6366f1;
+  margin-top: 0.35rem;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: grab;
+  user-select: none;
+}
+
+.cardExpanded {
+  cursor: default;
+}
+
+.expandIcon {
+  font-size: 0.65rem;
+  color: #475569;
+  margin-left: 0.5rem;
+  flex-shrink: 0;
+  padding-top: 0.1rem;
+}
+
+.notesPanel {
+  margin-top: 0.75rem;
+  border-top: 1px solid #1e293b;
+  padding-top: 0.65rem;
+}
+
+.noNotes {
+  font-size: 0.78rem;
+  color: #475569;
+  font-style: italic;
+  margin: 0 0 0.5rem;
+}
+
+.noteList {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.noteItem {
+  background: #1e293b;
+  border-radius: 5px;
+  padding: 0.35rem 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.noteBody {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.noteDate {
+  font-size: 0.7rem;
+  color: #475569;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.noteForm {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.noteInput {
+  flex: 1;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  color: #f1f5f9;
+  font-size: 0.8rem;
+  font-family: inherit;
+  padding: 0.4rem 0.5rem;
+  resize: none;
+  outline: none;
+  transition: border-color 0.15s;
+  line-height: 1.4;
+}
+
+.noteInput:focus { border-color: #6366f1; }
+
+.noteBtn {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.noteBtn:hover:not(:disabled) { background: #4f46e5; }
+.noteBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Stagnant / Archived muted columns */
+.columnMuted {
+  background: #131c2b;
+  border-color: #1e293b;
+  opacity: 0.85;
+}
+
+.columnMuted .columnHeader {
+  color: #475569;
+}
+
+.columnLabelMuted {
+  color: #475569;
+}
+
+.collapseIcon {
+  font-size: 0.6rem;
+  color: #475569;
+  margin-left: 0.4rem;
+}
+
+.emptyMuted {
+  font-size: 0.75rem;
+  color: #334155;
+  font-style: italic;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+/* PDF links inside expanded card */
+.pdfLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.pdfLink {
+  display: block;
+  font-size: 0.75rem;
+  color: #6366f1;
+  text-decoration: none;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  transition: background 0.1s, color 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdfLink:hover {
+  background: #1e293b;
+  color: #a5b4fc;
+}

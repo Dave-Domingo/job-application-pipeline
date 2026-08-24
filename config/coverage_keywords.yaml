@@ -1,0 +1,29 @@
+# config/coverage_keywords.yaml
+# Shared, global JD-concept -> literal keyword synonyms, used by
+# pipeline/fit_scorer.py::match_requirement() to assess whether a JD
+# requirement is covered by inventory text. Global for the same reason as
+# requirement_theme_map.yaml: this is generic English-language JD
+# vocabulary (operating cadence, workflow design, data analysis), not one
+# person's domain-specific facts. Extend with new concepts as new domains
+# get onboarded; don't rename/remove existing keys without checking blast
+# radius across users.
+
+operating cadence: [cadence, governance, readiness, review, rhythm]
+executive reporting: [reporting, escalation, visibility, "decision forum"]
+workflow design: [workflow, process, "follow-up", steps, system]
+stakeholder alignment: [stakeholder, alignment, coordination, "external partners", "functional groups", "cross-department"]
+financial modeling: [scenario, sensitivity, reserve, margin, "investment model", "cash flow"]
+data analysis: [data, metrics, kpi, dashboard, "performance tracking"]
+project management: [planning, roadmap, milestones, execution, workstream, "follow-through"]
+vendor coordination: [vendor, contractor, platform, coordination]
+cross-functional: ["cross-functional", "functional groups", stakeholders, alignment, coordination]
+google workspace: ["google workspace", "google docs", "google sheets", gmail, google]
+saas tools: [saas, crm, workflow, platform, system]
+communication: [communication, brief, report, decision]
+ambiguous environments: [ambiguous, ambiguity, complex, uncertain, constrained]
+resource allocation: [resource, allocation, prioritization, scarce, tradeoff]
+process improvement: [process, improvement, efficiency, reduce, streamline, optimization]
+analytical skills: [scenario, sensitivity, "investment model", "gap scores", readiness, financial, metrics, kpi, data, decision, analysis, modeling]
+problem solving: [gap, integration, identified, resolved, redesigned, replaced, doubled, improved, built, developed]
+communication skills: [brief, report, stakeholder, "decision forum", alignment, escalation, "planning effort"]
+mba or equivalent: []

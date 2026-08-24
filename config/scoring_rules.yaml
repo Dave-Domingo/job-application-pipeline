@@ -1,0 +1,246 @@
+# config/scoring_rules.yaml
+# Scoring weights, fit category thresholds, salary bands, and portfolio
+# allocation rules for the job application pipeline.
+#
+# This file controls how jobs are ranked and categorized.
+# Change values here to adjust pipeline behavior without touching code.
+#
+# Last updated: 2026-06-09
+
+
+# ==============================================================================
+# PRIORITY SCORE FORMULA
+# ==============================================================================
+# priority_score =
+#   salary_score               * 1.0
+# + fit_score                  * 1.0
+# + screen_success_score       * 1.5
+# + tailoring_efficiency_score * 0.5
+#
+# Maximum possible score: 400
+# Each component is normalized to 0-100 before weights are applied.
+
+weights:
+  salary_score: 1.0
+  fit_score: 1.0
+  screen_success_score: 1.5
+  tailoring_efficiency_score: 0.5
+
+
+# ==============================================================================
+# FIT CATEGORIES
+# ==============================================================================
+# Core:    75-95   Realistic match after truthful tailoring. Prioritize.
+# Stretch: 60-74   Defensible but meaningful screen risk. Use selectively.
+# Step:    45-70   Lower or adjacent role. Use when core supply is weak.
+# Skip:    <45     Do not generate package.
+# Flag:    >95     Score may be inflated. Verify before treating as core.
+#
+# Note: Step and stretch overlap between 60-70 intentionally.
+# A secondary signal (strategic value) breaks the tie in that range.
+
+fit_categories:
+  core:
+    min: 75
+    max: 95
+  stretch:
+    min: 60
+    max: 74
+  step:
+    min: 45
+    max: 70
+  skip_below: 45
+  flag_above: 95
+
+
+# ==============================================================================
+# SALARY SCORING BANDS
+# ==============================================================================
+# Salary score is calculated from the job's midpoint salary.
+# If min and max are both provided, midpoint = (min + max) / 2.
+# If only one is provided, use what is available.
+# If neither is provided, default to unknown_salary_default_score
+# until a model estimates the range during JD parsing.
+#
+# Floor:       $80,000  Minimum acceptable. Near-disqualifying below this.
+# Soft floor:  $90,000  Comfortable minimum.
+# Target low:  $105,000 Good range begins here.
+# Target high: $130,000 Strong compensation.
+# Excellent:   $135,000+ No penalty above this.
+#
+# Note: Salary score measures compensation attractiveness in isolation.
+# Whether a high-paying role is realistic to land is what fit_score
+# and screen_success_score are for. These signals are intentionally independent.
+
+salary_bands:
+  - label: near_disqualifying
+    min_salary: 0
+    max_salary: 79999
+    score: 10
+    note: Below floor. Only consider if strategic value is exceptional.
+
+  - label: resume_builder
+    min_salary: 80000
+    max_salary: 89999
+    score: 35
+    note: Acceptable floor. Low score reflects compensation sacrifice.
+
+  - label: acceptable
+    min_salary: 90000
+    max_salary: 104999
+    score: 60
+    note: Comfortable minimum range.
+
+  - label: good
+    min_salary: 105000
+    max_salary: 119999
+    score: 80
+    note: Good compensation for target roles.
+
+  - label: strong
+    min_salary: 120000
+    max_salary: 134999
+    score: 90
+    note: Strong compensation. Most roles at this level are stretch by other criteria.
+
+  - label: excellent
+    min_salary: 135000
+    max_salary: 999999
+    score: 100
+    note: Excellent compensation. No penalty above this range.
+
+unknown_salary_default_score: 50
+unknown_salary_note: >
+  Defaults to neutral (50) until JD parser estimates salary from role,
+  seniority, company size, and location context. Rescore after estimation.
+
+
+# ==============================================================================
+# FIT SCORE COMPONENTS
+# ==============================================================================
+# Fit score is a composite of four signals.
+# These are evaluated by the fit scoring node and combined into a single score.
+
+fit_score_components:
+  - component: hard_requirements_coverage
+    description: >
+      Does Joe's background cover the must-have requirements?
+      Missing hard requirements penalize heavily.
+
+  - component: transferable_experience
+    description: >
+      Does adjacent experience map to the role's actual operating demands?
+      Transferable experience counts but at a discount vs direct experience.
+
+  - component: role_family_match
+    description: >
+      Is this role in a target role family?
+      Strong match boosts score. Unfamiliar family penalizes.
+
+  - component: gap_severity
+    description: >
+      How significant are the gaps that exist?
+      True gaps penalize more than wording gaps or evidence gaps.
+
+fit_score_notes:
+  - >
+    Distinguish functional ability (can Joe do the work after ramp) from
+    conventional screen match (will a recruiter recognize the fit quickly).
+    These feed fit_score and screen_success_score respectively.
+  - >
+    Label experience honestly: transferable, adjacent, or exposure-level
+    when it is not direct. Do not inflate to improve fit score.
+
+
+# ==============================================================================
+# SCREEN SUCCESS SCORE PENALTIES
+# ==============================================================================
+# Screen success measures whether a recruiter or ATS will recognize the
+# match quickly. A great fit that never passes the screen is a wasted
+# application. This is why screen_success_score carries 1.5x weight.
+
+screen_success_penalties:
+  - factor: missing_direct_corporate_title
+    severity: high
+    note: No equivalent corporate title in background.
+
+  - factor: missing_required_tools
+    severity: high
+    note: JD requires specific tools Joe cannot claim.
+
+  - factor: missing_industry_experience
+    severity: medium
+    note: JD requires domain experience Joe does not have directly.
+
+  - factor: seniority_mismatch
+    severity: medium
+    note: Role is significantly more senior than background supports.
+
+  - factor: missing_credentials
+    severity: low_to_medium
+    note: MBA, PMP, or other credentials listed as required or preferred.
+
+
+# ==============================================================================
+# PORTFOLIO ALLOCATION MODES
+# ==============================================================================
+# Two modes. Fill order is always: core first, stretch second, step third.
+# Natural ceiling is acceptable. Do not force low-quality applications
+# to hit a number.
+#
+# When queue runs dry below weekly target, surface a signal for Joe
+# to make a strategic decision: broaden role families or invest in
+# credentialing. Do not auto-cascade to lower quality without Joe's input.
+
+portfolio_modes:
+  sprint:
+    weekly_target: 50
+    description: >
+      Default operating mode. Fill 50 applications per week.
+      Core roles first, stretch second, step third.
+      Stop at natural ceiling without forcing weak applications.
+    is_default: true
+
+  normal:
+    weekly_target: 25
+    description: >
+      Slower sustainable mode. Same fill logic, lower volume target.
+      Use when managing other priorities alongside the search.
+    is_default: false
+
+active_mode: sprint
+
+fill_order:
+  - core
+  - stretch
+  - step
+
+# ==============================================================================
+# LOCATION MODIFIERS
+# ==============================================================================
+# Applied as a flat point adjustment to priority_score after all components
+# are weighted and summed. Reflects Joe's location preference order:
+#   1. Remote (anywhere)              — no penalty
+#   2. Hybrid within commuting distance of home base — small penalty
+#   3. Onsite within commuting distance of home base — medium penalty
+#   4. Out of area (any type)        — large penalty (effectively excluded)
+#   5. Unclear                       — no penalty, flagged for manual review
+#
+# Priority_score max is ~400. A -40 penalty for out_of_area pushes those
+# applications to the bottom without forcing Joe to skip them manually.
+
+location_modifiers:
+  confirmed_remote: 0
+  hybrid_local: -5
+  onsite_local: -15
+  hybrid_unclear: -5
+  out_of_area: -40
+  unclear: 0
+
+
+queue_exhaustion_behavior: >
+  When queue is exhausted below weekly target, do not broaden automatically.
+  Surface a clear signal showing: applications found, core supply count,
+  where queue exhausted, and which role families or skill gaps are limiting
+  supply. Joe decides whether to broaden role families or invest in
+  credentialing.

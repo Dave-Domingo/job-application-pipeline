@@ -1,0 +1,96 @@
+# examples/jane_bellamy/inventory/forbidden_claims.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+# Same governance mechanism as Joe's file, veterinary-domain hooks: the VTS
+# credential is real but in-progress (case-log hours done, exam pending),
+# and practice-management software administration is self-taught, not a
+# formal IT role — both real tensions this file exists to govern.
+
+forbidden_tools:
+  - tool: Formal veterinary practice ownership / DVM-level authority
+    reason: Technician-level role. Do not imply veterinarian licensure or practice ownership.
+  - tool: Certified VTS (Veterinary Technician Specialist)
+    reason: >
+      Case-log hours completed, examination stage in progress — not yet
+      certified. See claimable_fundamentals below for approved framing.
+  - tool: Formal IT / software administration credential
+    reason: >
+      Self-taught practice-management software configuration, real and in
+      active use — not a formal IT administration background or credential.
+
+screen_risk_terms:
+  - "DVM required"
+  - "veterinarian license required"
+  - "certified VTS required"
+  - "formal IT administration required"
+
+forbidden_claims:
+  - claim: VTS certified
+    note: >
+      Case-log hours completed; examination stage still in progress. Use
+      "pursuing VTS certification" or "VTS candidate" framing only.
+  - claim: Formal IT / software administration experience
+    note: >
+      Self-taught platform-configuration level, applied to one specific
+      scheduling/recall-reminder module. Not a formal IT role.
+  - claim: Regulatory compliance officer / formal DEA authority
+    note: >
+      Technician-level controlled-substance logging and audit-prep support.
+      Real and evidenced, but not formal regulatory ownership.
+  - claim: Formal DVM / veterinarian-level clinical authority
+    note: Technician-level role throughout. Do not imply veterinarian licensure.
+
+forbidden_phrases:
+  generic_filler:
+    - proven track record
+    - results-driven
+    - detail-oriented
+    - self-starter
+    - fast-paced environment
+    - wear many hats
+    - hit the ground running
+    - go-getter
+    - team player
+    - compassionate and caring
+    - passionate about animals
+
+claimable_fundamentals:
+  - tool: VTS Certification
+    approved_skill_phrases:
+      - Veterinary Technician Specialist Track (Emergency & Critical Care)
+      - Pursuing VTS certification — case-log hours complete
+    blocked_phrases:
+      - VTS certified
+      - Certified Veterinary Technician Specialist
+      - board-certified specialist
+
+  - tool: Practice Management Software
+    approved_skill_phrases:
+      - Practice Management Software Administration
+      - Self-taught scheduling/recall-reminder platform configuration
+    blocked_phrases:
+      - IT administrator
+      - software administration credential
+      - enterprise system administration
+
+approved_rewrites:
+  - risky_claim: VTS certified
+    approved_version: pursuing VTS certification, case-log hours complete
+    note: Do not present the credential as finished until the exam stage is actually passed.
+
+  - risky_claim: compassionate and caring
+    approved_version: supported client communication during high-stress emergency and end-of-life situations
+    note: Name the specific evidenced situation rather than a generic trait claim.
+
+audit_rules:
+  forbidden_tools:
+    severity: fail
+    behavior: >
+      Hard block. If any forbidden tool appears in generated output, audit
+      fails. Application cannot move to needs_review status until resolved.
+
+  forbidden_claims:
+    severity: fail
+    behavior: >
+      Hard block. Same as forbidden_tools. Requires explicit override per
+      application before proceeding.

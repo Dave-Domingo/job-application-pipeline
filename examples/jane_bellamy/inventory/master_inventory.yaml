@@ -1,0 +1,591 @@
+# examples/jane_bellamy/inventory/master_inventory.yaml
+#
+# SYNTHETIC EXAMPLE DATA — "Jane Bellamy" is a fictional persona created to
+# demonstrate this project's SSOT architecture for portfolio purposes. She is
+# not a real person, and this content was written from general veterinary-
+# field domain knowledge, not derived from or adapted from any real person's
+# actual data — her employers, metrics, and narrative details are invented.
+# This persona exists specifically to show the system handling a genuinely
+# different professional field than the bizops/operations persona (Joe
+# Whitfield) — same schema, same governance mechanisms, different domain.
+#
+# 3 chapters, 6 fact-sections each (18 total candidate bullets) against a
+# per-chapter cap of 5 — same competition-volume calibration as Joe's file,
+# so scoring has real cuts to make here too.
+
+# ==============================================================================
+# 1. IDENTITY AND CONTACT
+# ==============================================================================
+
+identity:
+  name: Jane Bellamy
+  email: jane.bellamy@example.com
+  phone: "+1 (555) 020-0200"
+  location: Denver, CO, United States
+  linkedin: www.linkedin.com/in/janebellamy-example
+
+education:
+  institution: Colorado State University
+  degree: AAS, Veterinary Technology
+  years: 2014-2016
+
+# ==============================================================================
+# 1b. RESUME CHAPTERS
+# ==============================================================================
+
+chapters:
+  - id: crestline_animal_hospital
+    label: "Crestline Animal Hospital"
+    bullet_pool: crestline_animal_hospital
+    fact_pool: crestline_experience
+    display_order: 1
+    required: true
+    role_title:
+      default: "Senior Veterinary Technician | 2020-Present"
+
+  - id: northgate_specialty_emergency
+    label: "Northgate Veterinary Specialty & Emergency Center"
+    bullet_pool: northgate_specialty_emergency
+    fact_pool: northgate_experience
+    display_order: 2
+    required: false
+    role_title:
+      default: "Veterinary Technician | 2016-2020"
+
+  - id: independent_clinical_projects
+    label: "Independent Clinical Operations Projects"
+    bullet_pool: independent_clinical_projects
+    fact_pool: independent_clinical_projects_experience
+    display_order: 3
+    required: false
+    role_title:
+      default: "Independent Clinical Operations Projects | 2021-Present"
+
+# ==============================================================================
+# 2. CORE POSITIONING THESIS
+# ==============================================================================
+
+positioning:
+  primary_thesis: >
+    Jane is a veterinary operations professional who builds structured,
+    repeatable clinical workflows — surgical scheduling, triage protocols,
+    inventory and compliance systems — while directly supporting patient
+    care and client communication in high-stress, time-critical situations.
+
+  applies_to:
+    - Veterinary technician / clinical operations roles
+    - Veterinary practice management
+    - Clinical operations and workflow coordination
+    - Animal health / veterinary services operations
+
+  recurring_themes:
+    - theme: Clinical workflow design
+      use_when: Roles emphasizing protocol design, scheduling, or throughput
+    - theme: Compliance and controlled-substance stewardship
+      use_when: Roles requiring regulatory/audit-readiness discipline
+    - theme: Client communication under stress
+      use_when: Roles where client-facing communication in high-stakes moments matters
+    - theme: Self-directed operational improvement
+      use_when: Roles valuing initiative beyond assigned clinical duties
+
+# ==============================================================================
+# 3. CRESTLINE ANIMAL HOSPITAL EXPERIENCE FACTS
+# ==============================================================================
+
+crestline_experience:
+
+  core_positioning: >
+    Senior technician role at a general-practice hospital — surgical
+    scheduling, client communication, inventory/compliance, and training.
+
+  sections:
+
+    - id: ca_surgical_scheduling
+      title: Surgical Scheduling and Prep Workflow Redesign
+      verified_facts:
+        - Redesigned surgical scheduling workflow after same-day cancellations were causing an average of 1.5 unfilled surgical slots per week
+        - New workflow added a 24-hour pre-surgical confirmation call and a standby waitlist
+      verified_metrics:
+        - Unfilled surgical slots reduced from 1.5/week to 0.4/week
+      safe_phrasing:
+        - Redesigned surgical scheduling workflow, cutting unfilled slots from 1.5 to 0.4 per week
+      mechanism_arc: "Same-day cancellations left an average of 1.5 surgical slots unfilled per week with no recovery mechanism → added a 24-hour pre-surgical confirmation call and a standby waitlist → unfilled slots fell to 0.4 per week.\n"
+      claim_risk: low
+      narrative_anchor_strength: high
+      themes:
+        - clinical_workflow
+        - process_improvement
+        - performance_tracking
+
+    - id: ca_discharge_process
+      title: Client Discharge and Post-Op Communication Redesign
+      verified_facts:
+        - Redesigned post-op discharge process after a review of follow-up calls showed recurring confusion about home-care instructions
+        - New process paired a written take-home sheet with a scripted verbal walkthrough before every discharge
+      verified_metrics:
+        - Post-op follow-up calls related to care confusion dropped by roughly 60%
+      safe_phrasing:
+        - Redesigned post-op discharge communication, cutting care-confusion follow-up calls by roughly 60%
+      mechanism_arc: "Follow-up calls showed recurring client confusion about home-care instructions after discharge → paired a written take-home sheet with a scripted verbal walkthrough at every discharge → care-confusion follow-up calls dropped by roughly 60%.\n"
+      claim_risk: low
+      narrative_anchor_strength: high
+      themes:
+        - client_communication
+        - process_improvement
+        - customer_experience
+
+    - id: ca_controlled_substance_tracking
+      title: Controlled Substance Tracking System
+      verified_facts:
+        - Rebuilt controlled-substance logging after an internal audit found inconsistent handwritten log entries across shifts
+        - New system used a standardized double-verification sign-off at every controlled-substance administration
+      verified_metrics:
+        - Zero logging discrepancies found in the 2 audits since the system was introduced
+      safe_phrasing:
+        - Rebuilt controlled-substance logging with standardized double-verification, passing 2 subsequent audits with zero discrepancies
+      mechanism_arc: "An internal audit found inconsistent handwritten controlled-substance log entries across shifts → rebuilt the logging process around standardized double-verification sign-off → zero discrepancies found in the 2 audits since.\n"
+      claim_risk: low
+      narrative_anchor_strength: high
+      avoid:
+        - Do not imply formal DEA compliance-officer authority — technician-level logging discipline, not regulatory ownership
+      themes:
+        - compliance
+        - governance
+        - process_improvement
+
+    - id: ca_triage_protocol
+      title: Intake Triage Protocol Redesign
+      verified_facts:
+        - Redesigned front-desk intake triage protocol after 2 documented cases of urgent patients waiting behind routine appointments
+        - New protocol added a 3-tier color-coded triage flag applied at check-in
+      verified_metrics:
+        - Average time-to-first-assessment for urgent cases cut from ~18 minutes to ~6 minutes
+      safe_phrasing:
+        - Redesigned intake triage with a 3-tier color-coded flag system, cutting time-to-first-assessment for urgent cases from ~18 to ~6 minutes
+      mechanism_arc: "Two documented cases of urgent patients waiting behind routine appointments exposed a gap in intake triage → added a 3-tier color-coded triage flag applied at check-in → average time-to-first-assessment for urgent cases fell from ~18 to ~6 minutes.\n"
+      claim_risk: low
+      narrative_anchor_strength: high
+      themes:
+        - clinical_workflow
+        - process_improvement
+        - risk_management
+
+    - id: ca_new_tech_training
+      title: New-Technician Onboarding Program
+      verified_facts:
+        - Built a structured 3-week onboarding program for new veterinary technicians after informal shadowing left new hires inconsistently prepared
+        - Program paired a skills checklist with a named preceptor for each new hire
+      verified_metrics:
+        - Time to independent shift coverage cut from ~8 weeks to ~5 weeks
+      safe_phrasing:
+        - Built a structured 3-week onboarding program with a named preceptor, cutting time to independent shift coverage from ~8 to ~5 weeks
+      mechanism_arc: "Informal shadowing left new technician hires inconsistently prepared, taking roughly 8 weeks to reach independent shift coverage → built a structured 3-week onboarding program pairing a skills checklist with a named preceptor → time to independent coverage fell to about 5 weeks.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - workforce_planning
+        - process_improvement
+        - execution
+
+    - id: ca_wellness_event
+      title: Community Wellness Day Coordination
+      verified_facts:
+        - Coordinated 4 community wellness-day events offering low-cost vaccines and wellness checks
+        - Managed scheduling, supply staging, and volunteer-staff coordination for each event
+      verified_metrics:
+        - Roughly 60-90 animals seen per event across 4 events
+      safe_phrasing:
+        - Coordinated 4 community wellness-day events, each seeing roughly 60-90 animals
+      mechanism_arc: "The hospital wanted to offer low-cost community wellness access without disrupting normal clinic operations → coordinated scheduling, supply staging, and volunteer-staff logistics for 4 standalone wellness-day events → each event served roughly 60-90 animals.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - event_coordination
+        - execution
+        - community_outreach
+
+# ==============================================================================
+# 4. NORTHGATE VETERINARY SPECIALTY & EMERGENCY CENTER EXPERIENCE FACTS
+# ==============================================================================
+
+northgate_experience:
+
+  core_positioning: >
+    Emergency and specialty-care technician role — high-acuity triage,
+    diagnostic support, referring-vet coordination, and crisis
+    communication.
+
+  sections:
+
+    - id: ne_emergency_triage
+      title: Emergency Triage Protocol Application
+      verified_facts:
+        - Applied a formal 5-level emergency triage protocol across an average nightly caseload of 12-18 patients
+        - Flagged and escalated critical patients ahead of the standard queue per protocol
+      verified_metrics:
+        - Average nightly caseload of 12-18 patients
+      safe_phrasing:
+        - Applied a formal 5-level emergency triage protocol across a nightly caseload of 12-18 patients
+      mechanism_arc: "A high-volume overnight emergency caseload of 12-18 patients required consistent acuity-based prioritization → applied the center's formal 5-level triage protocol, escalating critical patients ahead of the standard queue → maintained consistent prioritization across shifts.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - clinical_workflow
+        - risk_management
+        - execution
+
+    - id: ne_referring_vet_coordination
+      title: Referring Veterinarian Coordination
+      verified_facts:
+        - Coordinated case handoffs with referring general-practice veterinarians for specialty and emergency cases
+        - Built a standardized case-summary handoff format adopted center-wide
+      verified_metrics:
+        - Standardized format adopted across all technician shifts
+      safe_phrasing:
+        - Built a standardized case-summary handoff format for referring-vet coordination, adopted center-wide
+      mechanism_arc: "Case handoffs with referring general-practice veterinarians varied by technician with no shared format → built a standardized case-summary handoff format → adopted across all technician shifts center-wide.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - stakeholder_alignment
+        - cross_functional
+        - process_improvement
+
+    - id: ne_dea_audit_prep
+      title: Controlled Substance Audit Preparation
+      verified_facts:
+        - Supported preparation for 2 DEA-adjacent controlled-substance compliance reviews
+        - Reconciled controlled-substance logs against inventory counts ahead of each review
+      verified_metrics:
+        - 2 compliance reviews supported, both passed without findings
+      safe_phrasing:
+        - Supported 2 controlled-substance compliance reviews, reconciling logs against inventory ahead of each, both passed without findings
+      mechanism_arc: "Controlled-substance compliance reviews required logs to reconcile precisely against physical inventory → reconciled logs against counts ahead of each of 2 reviews → both reviews passed without findings.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      avoid:
+        - Do not imply formal regulatory compliance-officer role — technician-level audit support, not ownership
+      themes:
+        - compliance
+        - governance
+        - risk_management
+
+    - id: ne_diagnostic_imaging
+      title: Diagnostic Imaging Support
+      verified_facts:
+        - Provided radiograph positioning and diagnostic imaging support for emergency and specialty cases
+        - Trained 3 newer technicians on positioning protocol for common radiograph views
+      verified_metrics:
+        - Trained 3 technicians on imaging positioning protocol
+      safe_phrasing:
+        - Provided diagnostic imaging support and trained 3 newer technicians on radiograph positioning protocol
+      mechanism_arc: "Diagnostic imaging quality depended on consistent positioning technique across technicians of varying experience → provided imaging support directly and trained 3 newer technicians on positioning protocol → improved consistency across shifts.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      themes:
+        - clinical_workflow
+        - workforce_planning
+
+    - id: ne_crisis_communication
+      title: Client Crisis and End-of-Life Communication
+      verified_facts:
+        - Supported client communication during high-stress emergency and end-of-life situations as part of the technician role
+        - Coordinated with attending veterinarians to ensure consistent, clear communication during multi-step treatment decisions
+      safe_phrasing:
+        - Supported client communication during high-stress emergency and end-of-life situations, coordinating with attending veterinarians on treatment-decision clarity
+      mechanism_arc: "Emergency and end-of-life situations required clear, consistent communication to clients under acute stress → supported that communication directly, coordinating with attending veterinarians so treatment-decision information stayed consistent → maintained clarity through multi-step decisions.\n"
+      claim_risk: low
+      narrative_anchor_strength: high
+      themes:
+        - client_communication
+        - stakeholder_alignment
+
+    - id: ne_night_shift_handoff
+      title: Night-Shift Staffing and Handoff Process
+      verified_facts:
+        - Redesigned night-shift handoff process after 2 documented cases of incomplete case information transfer between shifts
+        - New process required a structured verbal handoff plus a written case-status board update
+      verified_metrics:
+        - Zero documented handoff-related information gaps in the 6 months after the redesign
+      safe_phrasing:
+        - Redesigned night-shift handoff with a structured verbal handoff and case-status board, eliminating documented handoff gaps for 6 months
+      mechanism_arc: "Two documented cases of incomplete case-information transfer between shifts exposed a gap in the handoff process → required a structured verbal handoff paired with a written case-status board update → zero documented handoff-related gaps in the following 6 months.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - process_improvement
+        - risk_management
+        - execution
+
+# ==============================================================================
+# 5. INDEPENDENT CLINICAL OPERATIONS PROJECTS
+# ==============================================================================
+
+independent_clinical_projects_experience:
+
+  core_positioning: >
+    Self-directed initiatives beyond assigned clinical duties — practice
+    software administration, credential pursuit, and community outreach.
+    Distinct from the employer chapters above: what Jane builds on her own
+    initiative when the tooling or process she needs doesn't exist yet.
+
+  sections:
+
+    - id: ic_practice_software
+      title: Self-Taught Practice Management Software Administration
+      verified_facts:
+        - Took on informal administration of the practice's scheduling and recall-reminder software module after the prior administrator left
+        - Self-taught the platform's configuration tools; no formal IT or software administration background
+      verified_metrics:
+        - Reduced missed-appointment rate by reconfiguring the automated recall-reminder rules
+      safe_phrasing:
+        - Self-taught practice-management scheduling software administration, reconfiguring recall-reminder rules to reduce missed appointments
+      mechanism_arc: "The practice's scheduling and recall-reminder software had no administrator after the prior one left → self-taught the platform's configuration tools and took on informal administration → reconfigured recall-reminder rules, reducing the missed-appointment rate.\n"
+      claim_risk: medium
+      narrative_anchor_strength: medium
+      avoid:
+        - Do not claim formal IT administration or software engineering background — self-taught, platform-configuration level only
+      themes:
+        - self_directed
+        - process_improvement
+        - technology
+
+    - id: ic_vts_credential
+      title: Veterinary Technician Specialist (VTS) Credential Track
+      verified_facts:
+        - Currently pursuing Veterinary Technician Specialist (VTS) certification in emergency and critical care
+        - Completed required case-log hours; case-log review and examination stage still in progress
+      verified_metrics:
+        - Required case-log hours completed
+      safe_phrasing:
+        - Pursuing VTS certification in emergency and critical care; case-log hours completed, examination stage in progress
+      mechanism_arc: "Advancing technician-level expertise in emergency and critical care required a formal specialist credential not yet held → began the VTS certification track, completing the required case-log hours → examination stage is in progress, not yet certified.\n"
+      claim_risk: medium
+      narrative_anchor_strength: medium
+      avoid:
+        - Do not claim VTS certification as complete — case-log hours done, examination stage still in progress
+      themes:
+        - self_directed
+        - clinical_workflow
+        - credential_track
+
+    - id: ic_spay_neuter_outreach
+      title: Community Spay/Neuter Outreach Coordination
+      verified_facts:
+        - Volunteered to coordinate logistics for 3 community low-cost spay/neuter outreach events with a regional nonprofit
+        - Managed volunteer scheduling, supply staging, and post-op recovery-space setup for each event
+      verified_metrics:
+        - Roughly 40-50 procedures completed per event across 3 events
+      safe_phrasing:
+        - Volunteer-coordinated 3 community spay/neuter outreach events, each completing roughly 40-50 procedures
+      mechanism_arc: "A regional nonprofit needed logistics coordination for low-cost spay/neuter outreach events beyond its own staff capacity → volunteered to manage volunteer scheduling, supply staging, and recovery-space setup for 3 events → each event completed roughly 40-50 procedures.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - event_coordination
+        - community_outreach
+        - self_directed
+
+    - id: ic_inventory_spreadsheet
+      title: Self-Taught Inventory Reorder-Point System
+      verified_facts:
+        - Built a self-taught spreadsheet-based reorder-point tracking system for medical and surgical supplies
+        - Replaced a manual visual-check restocking method that had caused 2 documented supply shortages
+      verified_metrics:
+        - Zero documented supply shortages in the year since the system was introduced
+      safe_phrasing:
+        - Built a self-taught reorder-point inventory system, eliminating documented supply shortages for a full year
+      mechanism_arc: "A manual visual-check restocking method caused 2 documented supply shortages in a single year → built a self-taught spreadsheet-based reorder-point tracking system → zero documented shortages in the year since.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - self_directed
+        - process_improvement
+        - data_analysis
+
+    - id: ic_client_education
+      title: Post-Op Client Education Materials
+      verified_facts:
+        - Developed a set of 6 written post-op care handouts covering the hospital's most common procedures
+        - Handouts were adopted as the standard discharge material across the practice
+      verified_metrics:
+        - 6 procedure-specific handouts adopted practice-wide
+      safe_phrasing:
+        - Developed 6 procedure-specific post-op care handouts, adopted as standard discharge material practice-wide
+      mechanism_arc: "Discharge instructions varied by whichever technician was on duty, with no standardized written material for the most common procedures → developed 6 procedure-specific post-op care handouts → adopted as standard discharge material across the practice.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      themes:
+        - client_communication
+        - self_directed
+        - process_improvement
+
+    - id: ic_recovery_protocol
+      title: Post-Surgical Recovery Monitoring Protocol
+      verified_facts:
+        - Drafted a standardized post-surgical recovery monitoring checklist after inconsistent vitals-check timing was identified as a recovery-room gap
+        - Checklist specifies vitals-check intervals by procedure risk tier
+      verified_metrics:
+        - Adopted as the recovery-room standard for all surgical cases
+      safe_phrasing:
+        - Drafted a standardized post-surgical recovery monitoring checklist with risk-tiered vitals-check intervals, adopted practice-wide
+      mechanism_arc: "Inconsistent vitals-check timing was identified as a gap in post-surgical recovery monitoring → drafted a standardized checklist specifying vitals-check intervals by procedure risk tier → adopted as the recovery-room standard for all surgical cases.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - clinical_workflow
+        - process_improvement
+        - self_directed
+
+# ==============================================================================
+# 6. RESUME BULLETS
+# ==============================================================================
+
+resume_bullets:
+
+  crestline_animal_hospital:
+    - id: ca_bullet_surgical_scheduling
+      title: "Surgical Scheduling and Prep Workflow Redesign"
+      bullet: "Redesigned surgical scheduling workflow, adding a 24-hour pre-surgical confirmation call and standby waitlist, cutting unfilled surgical slots from 1.5 to 0.4 per week."
+      source_facts: [ca_surgical_scheduling]
+      themes: [clinical_workflow, process_improvement, performance_tracking]
+      metrics: ["1.5 to 0.4 unfilled slots/week"]
+      pinned: false
+
+    - id: ca_bullet_discharge_process
+      title: "Client Discharge and Post-Op Communication Redesign"
+      bullet: "Redesigned post-op discharge communication, pairing a written take-home sheet with a scripted verbal walkthrough, cutting care-confusion follow-up calls by roughly 60%."
+      source_facts: [ca_discharge_process]
+      themes: [client_communication, process_improvement, customer_experience]
+      metrics: ["~60% fewer confusion-related follow-ups"]
+      pinned: false
+
+    - id: ca_bullet_controlled_substance
+      title: "Controlled Substance Tracking System"
+      bullet: "Rebuilt controlled-substance logging with standardized double-verification sign-off, passing 2 subsequent audits with zero discrepancies."
+      source_facts: [ca_controlled_substance_tracking]
+      themes: [compliance, governance, process_improvement]
+      metrics: ["2 audits, zero discrepancies"]
+      pinned: false
+
+    - id: ca_bullet_triage_protocol
+      title: "Intake Triage Protocol Redesign"
+      bullet: "Redesigned intake triage with a 3-tier color-coded flag system applied at check-in, cutting time-to-first-assessment for urgent cases from ~18 to ~6 minutes."
+      source_facts: [ca_triage_protocol]
+      themes: [risk_management, clinical_workflow, process_improvement]
+      metrics: ["~18 to ~6 minutes"]
+      pinned: false
+
+    - id: ca_bullet_new_tech_training
+      title: "New-Technician Onboarding Program"
+      bullet: "Built a structured 3-week onboarding program with a named preceptor for each new hire, cutting time to independent shift coverage from ~8 to ~5 weeks."
+      source_facts: [ca_new_tech_training]
+      themes: [workforce_planning, process_improvement, execution]
+      metrics: ["~8 to ~5 weeks"]
+      pinned: false
+
+    - id: ca_bullet_wellness_event
+      title: "Community Wellness Day Coordination"
+      bullet: "Coordinated 4 community wellness-day events offering low-cost vaccines and wellness checks, each seeing roughly 60-90 animals."
+      source_facts: [ca_wellness_event]
+      themes: [event_coordination, execution, community_outreach]
+      metrics: ["4 events", "60-90 animals/event"]
+      pinned: false
+
+  northgate_specialty_emergency:
+    - id: ne_bullet_emergency_triage
+      title: "Emergency Triage Protocol Application"
+      bullet: "Applied a formal 5-level emergency triage protocol across a nightly caseload of 12-18 patients, escalating critical patients ahead of the standard queue per protocol."
+      source_facts: [ne_emergency_triage]
+      themes: [risk_management, clinical_workflow, execution]
+      metrics: ["12-18 patients/night"]
+      pinned: false
+
+    - id: ne_bullet_referring_vet
+      title: "Referring Veterinarian Coordination"
+      bullet: "Built a standardized case-summary handoff format for referring-vet coordination, adopted across all technician shifts center-wide."
+      source_facts: [ne_referring_vet_coordination]
+      themes: [stakeholder_alignment, cross_functional, process_improvement]
+      metrics: []
+      pinned: false
+
+    - id: ne_bullet_dea_audit
+      title: "Controlled Substance Audit Preparation"
+      bullet: "Supported 2 controlled-substance compliance reviews, reconciling logs against inventory counts ahead of each; both passed without findings."
+      source_facts: [ne_dea_audit_prep]
+      themes: [compliance, governance, risk_management]
+      metrics: ["2 reviews, zero findings"]
+      pinned: false
+
+    - id: ne_bullet_diagnostic_imaging
+      title: "Diagnostic Imaging Support"
+      bullet: "Provided diagnostic imaging support and trained 3 newer technicians on radiograph positioning protocol, improving imaging consistency across shifts."
+      source_facts: [ne_diagnostic_imaging]
+      themes: [clinical_workflow, workforce_planning]
+      metrics: ["3 technicians trained"]
+      pinned: false
+
+    - id: ne_bullet_crisis_communication
+      title: "Client Crisis and End-of-Life Communication"
+      bullet: "Supported client communication during high-stress emergency and end-of-life situations, coordinating with attending veterinarians to keep treatment-decision information consistent."
+      source_facts: [ne_crisis_communication]
+      themes: [client_communication, stakeholder_alignment]
+      metrics: []
+      pinned: false
+
+    - id: ne_bullet_night_shift
+      title: "Night-Shift Staffing and Handoff Process"
+      bullet: "Redesigned night-shift handoff with a structured verbal handoff and written case-status board, eliminating documented handoff gaps for 6 months."
+      source_facts: [ne_night_shift_handoff]
+      themes: [process_improvement, risk_management, execution]
+      metrics: ["0 gaps in 6 months"]
+      pinned: false
+
+  independent_clinical_projects:
+    - id: ic_bullet_practice_software
+      title: "Self-Taught Practice Management Software Administration"
+      bullet: "Self-taught practice-management scheduling software administration after the prior administrator left, reconfiguring recall-reminder rules to reduce missed appointments."
+      source_facts: [ic_practice_software]
+      themes: [self_directed, process_improvement, technology]
+      metrics: []
+      pinned: false
+
+    - id: ic_bullet_vts_credential
+      title: "Veterinary Technician Specialist (VTS) Credential Track"
+      bullet: "Pursuing VTS certification in emergency and critical care; required case-log hours completed, examination stage in progress."
+      source_facts: [ic_vts_credential]
+      themes: [credential_track, self_directed, clinical_workflow]
+      metrics: []
+      pinned: false
+
+    - id: ic_bullet_spay_neuter
+      title: "Community Spay/Neuter Outreach Coordination"
+      bullet: "Volunteer-coordinated 3 community spay/neuter outreach events with a regional nonprofit, each completing roughly 40-50 procedures."
+      source_facts: [ic_spay_neuter_outreach]
+      themes: [event_coordination, community_outreach, self_directed]
+      metrics: ["3 events", "40-50 procedures/event"]
+      pinned: false
+
+    - id: ic_bullet_inventory_spreadsheet
+      title: "Self-Taught Inventory Reorder-Point System"
+      bullet: "Built a self-taught reorder-point inventory tracking system for medical and surgical supplies, eliminating documented supply shortages for a full year."
+      source_facts: [ic_inventory_spreadsheet]
+      themes: [data_analysis, self_directed, process_improvement]
+      metrics: ["0 shortages in 1 year"]
+      pinned: false
+
+    - id: ic_bullet_client_education
+      title: "Post-Op Client Education Materials"
+      bullet: "Developed 6 procedure-specific post-op care handouts, adopted as standard discharge material practice-wide."
+      source_facts: [ic_client_education]
+      themes: [client_communication, self_directed, process_improvement]
+      metrics: ["6 handouts"]
+      pinned: false
+
+    - id: ic_bullet_recovery_protocol
+      title: "Post-Surgical Recovery Monitoring Protocol"
+      bullet: "Drafted a standardized post-surgical recovery monitoring checklist with risk-tiered vitals-check intervals, adopted as the recovery-room standard for all surgical cases."
+      source_facts: [ic_recovery_protocol]
+      themes: [clinical_workflow, process_improvement, self_directed]
+      metrics: []
+      pinned: false

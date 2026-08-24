@@ -1,0 +1,71 @@
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background: #111827;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  flex-shrink: 0;
+}
+
+.logo {
+  color: #f9fafb;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.5rem;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-left: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.navItem:hover {
+  color: #f9fafb;
+  background: #1f2937;
+}
+
+.navItem.active {
+  color: #f9fafb;
+  border-left-color: #6366f1;
+  background: #1f2937;
+}
+
+.icon {
+  font-size: 1rem;
+  width: 1.25rem;
+  text-align: center;
+}
+
+.logout {
+  margin: 1rem 1.5rem 0;
+  background: none;
+  border: 1px solid #374151;
+  color: #6b7280;
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.logout:hover {
+  color: #f9fafb;
+  border-color: #6b7280;
+}

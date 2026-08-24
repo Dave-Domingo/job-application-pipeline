@@ -1,0 +1,155 @@
+﻿# config/requirement_theme_map.yaml
+# Shared, global JD-concept -> theme-category map used by the retriever's
+# requirement-coverage scoring (pipeline/retriever.py::score_bullet_relevance).
+#
+# This is deliberately global, not per-user: the JD-language side (the keys
+# below — "workflow", "financial", "governance") is generic cross-user JD
+# vocabulary, not one person's domain. Every user's bullets draw on the same
+# theme categories these concepts map to, so the mapping benefits from
+# growing as more users/domains get onboarded rather than being reinvented
+# per user.
+#
+# Convention: generic/cross-cutting theme categories stay bare (workflow_design,
+# governance, planning). Domain-specific categories get namespaced with a
+# prefix (ai_governance, ai_pipeline) so two different domains' bullets don't
+# collide under the same generic label meaning different things (e.g. "AI
+# model governance" vs. "clinical compliance governance" should never both
+# just be "governance" — see internal design notes (not in this public copy) Phase 4).
+#
+# Adding a new domain: add new concept keys as needed, and prefer namespaced
+# theme categories over inventing a new bare generic one unless the concept
+# genuinely is cross-domain. Extend, don't rename/remove existing entries —
+# a rename here has cross-user blast radius (every user's role_families.yaml
+# preferred_themes and master_inventory.yaml bullet themes may reference it).
+
+operating cadence:
+  - operating_cadence
+  - executive_reporting
+  - governance
+workflow:
+  - workflow_design
+  - ai_automation
+  - lead_ops
+executive reporting:
+  - executive_reporting
+  - decision_support
+stakeholder:
+  - stakeholder_alignment
+  - cross_functional
+financial:
+  - financial_modeling
+  - resource_allocation
+  - investment_modeling
+data:
+  - data_analysis
+  - decision_support
+  - performance_tracking
+process improvement:
+  - workflow_design
+  - business_ownership
+cross-functional:
+  - cross_functional
+  - stakeholder_alignment
+planning:
+  - strategic_planning
+  - planning
+  - execution_framework
+strategy:
+  - strategic_planning
+  - execution_framework
+growth:
+  - gtm
+  - market_strategy
+  - growth_systems
+crm:
+  - lead_ops
+  - workflow_design
+  - gtm
+analysis:
+  - financial_modeling
+  - data_analysis
+risk:
+  - risk_management
+  - financial_modeling
+vendor:
+  - business_ownership
+  - service_delivery
+program:
+  - planning
+  - execution_framework
+  - cross_functional
+kpi:
+  - performance_tracking
+  - data_analysis
+  - executive_reporting
+resource:
+  - resource_allocation
+  - financial_modeling
+ambiguous:
+  - cross_functional
+  - stakeholder_alignment
+  - execution_framework
+saas:
+  - tech_stack
+  - workflow_design
+  - lead_ops
+google workspace:
+  - tech_stack
+  - workflow_design
+communication:
+  - stakeholder_alignment
+  - executive_reporting
+
+# AI-specific requirement terms
+ai:
+  - ai_pipeline
+  - ai_governance
+  - ai_automation
+  - ai_orchestration
+llm:
+  - ai_pipeline
+  - ai_orchestration
+  - model_routing
+machine learning:
+  - ai_pipeline
+  - ai_retrieval
+  - data_analysis
+embedding:
+  - ai_retrieval
+  - semantic_search
+  - rag_retrieval
+retrieval:
+  - ai_retrieval
+  - rag_retrieval
+  - semantic_search
+rag:
+  - rag_retrieval
+  - ai_pipeline
+  - ai_retrieval
+governance:
+  - ai_governance
+  - governance
+  - claim_validation
+automation:
+  - ai_automation
+  - workflow_design
+  - marketing_automation
+model:
+  - ai_orchestration
+  - model_routing
+  - ai_pipeline
+pipeline:
+  - ai_pipeline
+  - workflow_design
+  - ai_automation
+prompt:
+  - ai_pipeline
+  - ai_orchestration
+enablement:
+  - ai_governance
+  - ai_pipeline
+  - workflow_design
+adoption:
+  - ai_governance
+  - ai_pipeline
+  - durable_systems

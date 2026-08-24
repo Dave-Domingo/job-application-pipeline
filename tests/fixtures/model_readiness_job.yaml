@@ -1,0 +1,52 @@
+# tests/fixtures/model_readiness_job.yaml
+# Dedicated fixture for the model integration readiness fixture (Task G).
+#
+# Designed to:
+#   - Run through all 15 pipeline nodes without pausing at the clarification gate
+#   - Exercise cover letter brief (cover_letter_required: true, type: standard)
+#   - Exercise custom answer briefs (3 questions, covering company_motivation,
+#     career_transition, and relevant_experience question types)
+#   - Produce expected WARN-level (not FAIL-level) signals before API mode
+#     (e.g., company_motivation blocked without company input is expected)
+#
+# Do not add Salesforce, specific CRM tools, advanced SQL, or other requirements
+# known to trigger the clarification gate. If the pipeline starts pausing after
+# a change here, review the gap_analyzer output for user_confirmation_needed gaps.
+
+company_name: Meridian Operations Group
+job_title: Business Operations Manager
+job_url: "https://fixture.example.com/jobs/model-readiness"
+source: manual
+salary_min: 100000
+salary_max: 125000
+location: "Remote / Raleigh NC"
+cover_letter_required: true
+cover_letter_type: standard
+custom_questions:
+  - "Why are you interested in working at Meridian Operations Group?"
+  - "Walk us through your career background and what led you to business operations."
+  - "Describe a time you built or improved an operating system from scratch."
+
+job_description: |
+  We are looking for a Business Operations Manager to help scale Meridian's
+  operating systems and decision-making infrastructure.
+
+  Responsibilities:
+  - Build and maintain operating cadences and executive performance reporting
+  - Design workflow systems and process improvements across the organization
+  - Coordinate cross-functional initiatives and align stakeholders around priorities
+  - Track KPIs and surface performance data to senior leadership
+  - Support planning cycles, resource allocation, and executive decision forums
+
+  Requirements:
+  - 3 or more years of experience in business operations, strategy and operations,
+    or a related field
+  - Proven ability to work in ambiguous, fast-moving environments
+  - Strong analytical and problem-solving skills
+  - Excellent communication and stakeholder alignment skills
+  - Experience designing and running structured planning processes
+
+  Preferred:
+  - Military, government, or field operations background
+  - Experience with financial modeling, scenario analysis, or resource planning
+  - Familiarity with workflow automation or performance reporting

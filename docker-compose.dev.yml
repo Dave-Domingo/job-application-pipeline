@@ -1,0 +1,39 @@
+﻿# Local staging compose — Caddy-free. See internal design notes (not in this public copy)
+# Section 3.2 and "Ongoing Updates After Launch".
+#
+# Caddy's automatic HTTPS requires being reachable at the real domain from
+# the public internet to complete its certificate challenge, which a home
+# network can't satisfy — running the production compose file locally
+# would just hang or fail. This variant skips Caddy entirely and exposes
+# the app container directly on a local port. The point of local testing
+# is validating the app's own behavior, not re-verifying Caddy's HTTPS
+# handling, which doesn't change between updates anyway.
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml up --build
+#   Then visit http://localhost:8000
+#
+# Uses throwaway copies of local data (.docker_test/data, users, outputs —
+# seeded once from the real ones, gitignored, isolated from anything that
+# actually gets transferred to the server in A9). Never mounts the real
+# data/, users/, outputs/ directly — this is the first time this Dockerfile
+# has ever been built and WeasyPrint has never run anywhere yet, exactly
+# the wrong moment to point untested code at real data. Needs a local .env
+# with real API keys, since testing generation features means real LLM
+# calls either way.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./.docker_test/data:/app/data
+      - ./.docker_test/users:/app/users
+      - ./.docker_test/outputs:/app/outputs
+      - ./.docker_test/logs:/app/logs
+    ports:
+      - "8000:8000"

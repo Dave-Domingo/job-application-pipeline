@@ -1,0 +1,13 @@
+# Reverse proxy + automatic HTTPS.
+#
+# Caddy requests and renews the Let's Encrypt certificate itself —
+# essentially zero-config once DNS actually points at this server (Part A,
+# step 10 of the setup guide) and the DOMAIN env var below is set.
+#
+# {$DOMAIN} reads from the real environment (set in the server's .env
+# file, alongside the other secrets) — never hardcoded here, so this file
+# doesn't need editing per environment.
+
+{$DOMAIN} {
+    reverse_proxy app:8000
+}

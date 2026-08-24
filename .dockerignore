@@ -1,0 +1,25 @@
+# Never bake real secrets or real user data into the image — these are
+# either mounted as volumes at runtime or passed as env vars, never part
+# of the built artifact itself.
+.env
+data/
+users/
+outputs/
+logs/
+
+# Local dev / build artifacts — rebuilt fresh inside the image, a stale
+# local copy should never shadow what the Docker build stages produce.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+
+# Not needed in the image at all.
+.git/
+.claude/
+.preview_scratch/
+tests/
+docs/
+*.md

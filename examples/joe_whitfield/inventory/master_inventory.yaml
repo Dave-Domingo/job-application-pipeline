@@ -1,0 +1,654 @@
+# examples/joe_whitfield/inventory/master_inventory.yaml
+#
+# SYNTHETIC EXAMPLE DATA — "Joe Whitfield" is a fictional persona created to
+# demonstrate this project's SSOT architecture for portfolio purposes. He is
+# not a real person. His employers, metrics, and narrative details are
+# invented; the schema and structure are real (this is a scaled-down version
+# of the actual field structure used in production, not a simplified mockup).
+#
+# Scaled for real retrieval competition, not just schema demonstration: 3
+# chapters, 6 fact-sections each (18 total candidate bullets) against a
+# per-chapter cap of 5 and an 18-bullet resume ceiling — enough surplus that
+# scoring has to make real cuts, both within a chapter and across chapters,
+# so the Compare/near-miss drawer has real content to show, not an empty
+# panel.
+#
+# Single machine-readable source of truth for this user's experience facts,
+# verified metrics, safe claims, unsafe claims, resume rules, cover letter
+# rules, role-family positioning, and skill inventory. Every fact the
+# pipeline generates from is required to trace back to something in this
+# file — nothing is invented at generation time.
+
+# ==============================================================================
+# 1. IDENTITY AND CONTACT
+# ==============================================================================
+
+identity:
+  name: Joe Whitfield
+  email: joe.whitfield.example@example.com
+  phone: "+1 (555) 010-0100"
+  location: Columbus, OH, United States
+  linkedin: www.linkedin.com/in/joewhitfield-example
+
+education:
+  institution: Ohio State University
+  degree: BS, Operations & Supply Chain Management
+  years: 2012-2016
+
+# ==============================================================================
+# 1b. RESUME CHAPTERS
+# ==============================================================================
+
+chapters:
+  - id: fulfillment_ops
+    label: "Beacon Fulfillment Group"
+    bullet_pool: fulfillment_ops
+    fact_pool: fulfillment_ops_experience
+    display_order: 1
+    required: true
+    role_title:
+      default: "Senior Operations Manager | 2021-Present"
+
+  - id: program_coordination
+    label: "Redwood Health Partners"
+    bullet_pool: program_coordination
+    fact_pool: program_coordination_experience
+    display_order: 2
+    required: false
+    role_title:
+      default: "Program Coordinator | 2018-2021"
+
+  - id: analytics_projects
+    label: "Independent Analytics & Automation Projects"
+    bullet_pool: analytics_projects
+    fact_pool: analytics_projects_experience
+    display_order: 3
+    required: false
+    role_title:
+      default: "Independent Analytics & Automation Projects | 2020-Present"
+
+# ==============================================================================
+# 2. CORE POSITIONING THESIS
+# ==============================================================================
+
+positioning:
+  primary_thesis: >
+    Joe is an operations leader who builds repeatable systems out of
+    ambiguous, cross-functional problems — aligning stakeholders, designing
+    operating cadences, and driving measurable throughput improvements under
+    real resource constraints, increasingly backed by self-taught data
+    tooling he builds to make those decisions with better information.
+
+  applies_to:
+    - Business operations
+    - Strategy and operations
+    - Program management
+    - Supply chain / fulfillment operations
+    - Chief of Staff and COO-track roles
+    - Operations analytics / reporting-adjacent roles
+
+  recurring_themes:
+    - theme: Operating cadence
+      use_when: QBR/OKR rhythms, executive reviews, KPI tracking, program health
+    - theme: Cross-functional execution
+      use_when: BizOps, S&O, program management, cross-team coordination
+    - theme: Process redesign under constraint
+      use_when: Roles requiring throughput or cost improvement without added headcount
+    - theme: Self-directed technical initiative
+      use_when: Roles valuing operators who build their own tooling rather than waiting on it
+
+# ==============================================================================
+# 3. FULFILLMENT OPERATIONS EXPERIENCE FACTS
+# ==============================================================================
+
+fulfillment_ops_experience:
+
+  core_positioning: >
+    Owns operations for a multi-site fulfillment network — throughput,
+    staffing model, vendor coordination, and reporting cadence.
+
+  sections:
+
+    - id: fo_network_redesign
+      title: Multi-Site Throughput Redesign
+      verified_facts:
+        - Redesigned pick-pack workflow across 3 fulfillment sites after volume outgrew the original single-site process
+        - Consolidated 4 disconnected tracking spreadsheets into one shared operating dashboard reviewed weekly with site leads
+        - Introduced a standard daily huddle format adopted at all 3 sites within one quarter
+      verified_metrics:
+        - 3 fulfillment sites
+        - Order cycle time reduced from 26 hours to 15 hours
+        - 4 tracking spreadsheets consolidated into 1 dashboard
+      safe_phrasing:
+        - Redesigned multi-site fulfillment workflow, cutting order cycle time from 26 to 15 hours
+      mechanism_arc: "Order volume outgrew a workflow built for a single site, and each site tracked performance in its own disconnected spreadsheet → redesigned the pick-pack workflow for a 3-site network and consolidated tracking into one weekly-reviewed dashboard → order cycle time dropped from 26 to 15 hours.\n"
+      narrative_anchor: "The dashboard consolidation is the detail that matters — three sites reporting differently made comparison impossible; a shared format made the throughput problem visible for the first time.\n"
+      claim_risk: low
+      narrative_anchor_strength: high
+      avoid:
+        - Do not imply formal Six Sigma or Lean certification — process redesign was applied, not credentialed
+      themes:
+        - operating_model
+        - process_improvement
+        - cross_functional
+        - performance_tracking
+
+    - id: fo_vendor_consolidation
+      title: Vendor Consolidation and Cost Reduction
+      verified_facts:
+        - Consolidated shipping-carrier relationships from 5 regional vendors to 2 national carriers
+        - Renegotiated contract terms directly with both remaining carriers
+      verified_metrics:
+        - 5 vendors consolidated to 2
+        - 12% reduction in per-shipment cost
+      safe_phrasing:
+        - Consolidated regional shipping vendors from 5 to 2, reducing per-shipment cost by 12%
+      mechanism_arc: "Five regional shipping vendors created inconsistent service levels and no leverage in negotiations → consolidated to 2 national carriers and renegotiated terms directly → 12% reduction in per-shipment cost.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - cost_optimization
+        - vendor_management
+        - execution
+
+    - id: fo_staffing_model
+      title: Seasonal Staffing Model Redesign
+      verified_facts:
+        - Rebuilt seasonal staffing model after 2 consecutive peak seasons ended in chronic understaffing during the final 2 weeks
+        - Model shifted from flat headcount ramp to a demand-curve-matched schedule using 3 years of historical order data
+      verified_metrics:
+        - 2 prior peak seasons with understaffing
+        - Reduced late-season overtime spend by 18%
+      safe_phrasing:
+        - Rebuilt seasonal staffing model against 3 years of historical demand data, cutting late-season overtime spend by 18%
+      mechanism_arc: "A flat seasonal headcount ramp left the final 2 weeks of peak season chronically understaffed two years running → rebuilt the model against 3 years of historical order data to match staffing to the real demand curve → overtime spend in the late season fell 18%.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - workforce_planning
+        - cost_optimization
+        - data_analysis
+
+    - id: fo_quality_escalation
+      title: Defect Escalation Process
+      verified_facts:
+        - Built a 2-tier defect escalation process after quality complaints were routed inconsistently across site leads
+        - Tier 1 resolved at site level within 24 hours; tier 2 escalated to a cross-site quality lead
+      verified_metrics:
+        - Complaint resolution time cut from an average of 6 days to under 2 days
+      safe_phrasing:
+        - Built a 2-tier defect escalation process, cutting average complaint resolution time from 6 days to under 2
+      mechanism_arc: "Quality complaints were routed inconsistently across site leads with no defined ownership, averaging 6 days to resolve → built a 2-tier escalation process with a 24-hour site-level SLA and a defined cross-site quality-lead handoff → resolution time fell to under 2 days on average.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - process_improvement
+        - governance
+        - customer_experience
+
+    - id: fo_returns_workflow
+      title: Returns Processing Workflow
+      verified_facts:
+        - Redesigned returns intake workflow, separating restockable and non-restockable items at first touch instead of a single downstream sort
+      verified_metrics:
+        - Restockable-item turnaround improved from 5 days to 2 days
+      safe_phrasing:
+        - Redesigned returns intake to sort restockable items at first touch, cutting turnaround from 5 to 2 days
+      mechanism_arc: "Returns were sorted in a single downstream pass regardless of restockability, delaying restockable inventory from returning to sellable stock → redesigned intake to separate restockable and non-restockable items at first touch → restockable turnaround improved from 5 days to 2.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      themes:
+        - process_improvement
+        - workflow_design
+
+    - id: fo_new_site_launch
+      title: New Site Launch Playbook
+      verified_facts:
+        - Wrote the operating playbook used to open the network's 3rd fulfillment site
+        - Playbook covered staffing ramp, systems setup, and the first-30-days quality-check cadence
+      verified_metrics:
+        - 3rd site launched using the playbook
+        - New site reached target throughput 3 weeks faster than the 2nd site's launch
+      safe_phrasing:
+        - Wrote the operating playbook for the network's 3rd site launch, which reached target throughput 3 weeks faster than the prior launch
+      mechanism_arc: "The 2nd site's launch had no documented playbook and took longer than necessary to reach target throughput → wrote a structured playbook covering staffing ramp, systems setup, and a first-30-days quality-check cadence → the 3rd site reached target throughput 3 weeks faster.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - operating_model
+        - execution
+        - planning
+
+# ==============================================================================
+# 4. PROGRAM COORDINATION EXPERIENCE FACTS
+# ==============================================================================
+
+program_coordination_experience:
+
+  core_positioning: >
+    Coordinated cross-functional programs across clinical, operations, and
+    finance stakeholders at a mid-size healthcare services company.
+
+  sections:
+
+    - id: pc_stakeholder_alignment
+      title: Cross-Functional Program Alignment
+      verified_facts:
+        - Coordinated a 6-month systems migration program across clinical, operations, and finance teams
+        - Built a shared status-reporting format adopted by all 3 stakeholder groups
+        - Ran biweekly steering reviews with department leads to surface and resolve blockers
+      verified_metrics:
+        - 6-month program
+        - 3 stakeholder groups
+        - Reduced blocker resolution time from ~2 weeks to ~4 days
+      safe_phrasing:
+        - Coordinated a 6-month cross-functional systems migration across 3 departments, cutting blocker resolution time from ~2 weeks to ~4 days
+      mechanism_arc: "A systems migration touching clinical, operations, and finance had no shared reporting format, so blockers surfaced late → introduced a shared status format and biweekly steering reviews with department leads → blocker resolution time fell to about 4 days.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - stakeholder_alignment
+        - cross_functional
+        - execution
+        - program_management
+
+    - id: pc_reporting_cadence
+      title: Executive Reporting Cadence
+      verified_facts:
+        - Built a monthly program-health report distributed to senior leadership
+        - Report used a red/yellow/green status model tied to named owners per workstream
+      safe_phrasing:
+        - Built a monthly program-health reporting cadence with named ownership per workstream
+      mechanism_arc: "Senior leadership had no regular visibility into program health outside ad hoc updates → built a monthly report using a red/yellow/green status model with a named owner per workstream → gave leadership a repeatable decision-ready view.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      themes:
+        - operating_cadence
+        - governance
+        - execution_framework
+
+    - id: pc_vendor_onboarding
+      title: Clinical Systems Vendor Onboarding
+      verified_facts:
+        - Managed onboarding of a new clinical scheduling vendor across 4 regional clinics
+        - Built the training rollout schedule and go-live checklist used for each clinic
+      verified_metrics:
+        - 4 regional clinics onboarded
+        - Zero missed go-live dates across the rollout
+      safe_phrasing:
+        - Managed a 4-clinic clinical-systems vendor rollout with zero missed go-live dates
+      mechanism_arc: "A new clinical scheduling vendor needed to go live across 4 regional clinics with no prior standardized rollout process → built a training schedule and go-live checklist applied consistently to each clinic → all 4 clinics went live on schedule.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - vendor_management
+        - execution
+        - planning
+
+    - id: pc_budget_tracking
+      title: Program Budget Tracking
+      verified_facts:
+        - Owned budget tracking for the systems migration program across a $340K approved spend
+        - Flagged a vendor overage 6 weeks before it would have exceeded the approved budget
+      verified_metrics:
+        - $340K program budget tracked
+        - Overage flagged 6 weeks early
+      safe_phrasing:
+        - Tracked a $340K program budget, flagging a vendor overage 6 weeks before it would have exceeded approval
+      mechanism_arc: "Program spend against a $340K approved budget was reviewed only at month-end, leaving little room to react to overages → built a weekly tracking view against vendor invoices and burn rate → flagged a vendor overage 6 weeks before it would have exceeded the approved budget.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - financial_modeling
+        - risk_management
+        - performance_tracking
+
+    - id: pc_risk_register
+      title: Program Risk Register
+      verified_facts:
+        - Introduced a formal risk register after the program's first major delay had no documented early-warning indicator
+        - Register reviewed at every biweekly steering meeting with owners assigned per risk
+      verified_metrics:
+        - 0 undocumented major delays after the register was introduced
+      safe_phrasing:
+        - Introduced a formal risk register with assigned owners, reviewed at every steering meeting
+      mechanism_arc: "The program's first major delay had no early-warning indicator anywhere in the reporting structure → introduced a formal risk register reviewed biweekly with an assigned owner per risk → no further major delays went undocumented for the remainder of the program.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      themes:
+        - risk_management
+        - governance
+        - planning
+
+    - id: pc_new_hire_onboarding
+      title: Program-Team Onboarding Redesign
+      verified_facts:
+        - Redesigned onboarding for new program-team hires after the prior process took 6 weeks to reach independent contribution
+        - New process paired a structured 2-week ramp plan with a named mentor
+      verified_metrics:
+        - Time to independent contribution cut from 6 weeks to 3 weeks
+      safe_phrasing:
+        - Redesigned program-team onboarding, cutting time to independent contribution from 6 weeks to 3
+      mechanism_arc: "New program-team hires took roughly 6 weeks to reach independent contribution under an unstructured onboarding process → built a structured 2-week ramp plan paired with a named mentor → time to independent contribution fell to 3 weeks.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      themes:
+        - workforce_planning
+        - execution
+        - process_improvement
+
+# ==============================================================================
+# 5. INDEPENDENT ANALYTICS & AUTOMATION PROJECTS
+# ==============================================================================
+
+analytics_projects_experience:
+
+  core_positioning: >
+    Self-directed technical projects built to solve real operating problems
+    at Beacon and beyond — self-taught, not formally credentialed, developing
+    rather than expert-level in the underlying tools. Distinct from the
+    employer-owned chapters above: this is what Joe builds on his own
+    initiative, on his own time, when the tooling he needs doesn't exist yet.
+
+  sections:
+
+    - id: ap_shift_automation
+      title: Shift-Scheduling Automation Tool
+      verified_facts:
+        - Built a scheduling automation tool that replaced a manually-built weekly shift spreadsheet
+        - Self-taught the scripting needed to build it; no formal software engineering background
+      verified_metrics:
+        - Weekly scheduling time cut from ~5 hours to ~45 minutes
+      safe_phrasing:
+        - Built a self-taught scheduling automation tool, cutting weekly scheduling time from ~5 hours to ~45 minutes
+      mechanism_arc: "Weekly shift scheduling was built by hand in a spreadsheet, taking roughly 5 hours and prone to double-booking errors → self-taught the scripting needed to automate it → weekly scheduling time fell to about 45 minutes.\n"
+      claim_risk: low
+      narrative_anchor_strength: high
+      avoid:
+        - Do not claim formal software engineering or developer experience — self-taught, applied scripting only
+      themes:
+        - process_improvement
+        - self_directed
+        - workflow_design
+
+    - id: ap_tableau_dashboards
+      title: Self-Taught Operations Dashboards
+      verified_facts:
+        - Built 3 internal Tableau dashboards for personal and team use tracking throughput, defect rate, and staffing variance
+        - Learned Tableau through self-study and internal use only — no formal certification, no enterprise BI role ownership
+      verified_metrics:
+        - 3 dashboards built and in active team use
+      safe_phrasing:
+        - Built self-taught Tableau dashboards for internal throughput and defect tracking
+      mechanism_arc: "Throughput, defect rate, and staffing variance were tracked in disconnected spreadsheets with no shared visual view → self-taught Tableau to build 3 dashboards covering all three → dashboards are in active use by the team.\n"
+      claim_risk: medium
+      narrative_anchor_strength: medium
+      avoid:
+        - Do not claim Tableau expert, advanced Tableau, or enterprise BI ownership — self-taught, developing level only
+      themes:
+        - data_analysis
+        - self_directed
+        - performance_tracking
+
+    - id: ap_sql_fundamentals
+      title: SQL Self-Study for Operational Queries
+      verified_facts:
+        - Self-taught SQL fundamentals to query the fulfillment order database directly instead of requesting reports from IT
+        - Applied to build ad hoc reporting for the staffing model and returns workflow projects above
+      safe_phrasing:
+        - Self-taught SQL fundamentals to query operational data directly rather than requesting reports
+      mechanism_arc: "Getting operational data required submitting a request to IT and waiting on a turnaround → self-taught SQL fundamentals to query the order database directly → used it to pull the data behind the staffing model and returns workflow redesigns.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      avoid:
+        - Do not claim advanced SQL or database administration — fundamentals-level, self-taught, applied only
+      themes:
+        - data_analysis
+        - self_directed
+
+    - id: ap_small_business_support
+      title: Small Business Inventory System (Informal)
+      verified_facts:
+        - Built a lightweight inventory tracking system for a friend's small retail shop, informal and unpaid
+        - System replaced a paper count process with a shared spreadsheet-based reorder-point tracker
+      safe_phrasing:
+        - Built an informal inventory tracking system for a small local business, replacing a manual paper count
+      mechanism_arc: "A friend's small retail shop tracked inventory by manual paper count with no reorder trigger → built a lightweight spreadsheet-based system with reorder-point tracking → replaced the manual count process.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      avoid:
+        - Do not present as a formal consulting engagement — informal, unpaid, single small business
+      themes:
+        - self_directed
+        - process_improvement
+
+    - id: ap_budget_model
+      title: Personal Financial Planning Model
+      verified_facts:
+        - Built a personal scenario-planning spreadsheet model to evaluate a cross-country relocation decision
+        - Model compared cost-of-living, compensation bands, and savings-runway scenarios across 3 candidate cities
+      safe_phrasing:
+        - Built a personal scenario-planning model comparing cost-of-living and savings runway across 3 candidate cities
+      mechanism_arc: "A relocation decision involved comparing cost-of-living, compensation, and savings runway across multiple cities with no single view → built a personal scenario-planning model covering 3 candidate cities → used it to make the relocation decision.\n"
+      claim_risk: low
+      narrative_anchor_strength: low
+      avoid:
+        - Do not present as professional financial planning or FP&A experience — personal use only
+      themes:
+        - financial_modeling
+        - self_directed
+
+    - id: ap_defect_dashboard_v2
+      title: Defect-Tracking Dashboard Extension
+      verified_facts:
+        - Extended the Tableau defect dashboard to auto-flag any site whose defect rate exceeded a rolling 2-week threshold
+        - Reduced the time between a defect-rate spike occurring and a site lead being notified
+      verified_metrics:
+        - Notification lag reduced from ~4 days (next scheduled review) to same-day
+      safe_phrasing:
+        - Extended the defect dashboard to auto-flag threshold breaches, cutting notification lag from ~4 days to same-day
+      mechanism_arc: "Defect-rate spikes were only caught at the next scheduled review, up to 4 days after the spike occurred → extended the dashboard to auto-flag any site crossing a rolling 2-week threshold → site leads are notified the same day a spike occurs.\n"
+      claim_risk: low
+      narrative_anchor_strength: medium
+      themes:
+        - data_analysis
+        - self_directed
+        - performance_tracking
+
+# ==============================================================================
+# 6. RESUME BULLETS
+# ==============================================================================
+# The actual bullet inventory retrieval scores against — distinct from the
+# fact_pool sections above (those feed facts/self-serve drafting; this is
+# what get_bullets_by_pool() reads). Every bullet's source_facts traces back
+# to a real fact-section id above. One bullet per fact-section (18 total),
+# keyed by bullet_pool.
+
+resume_bullets:
+
+  fulfillment_ops:
+    - id: fo_bullet_network_redesign
+      title: "Multi-Site Throughput Redesign"
+      label: "Redesigned pick-pack workflow across a 3-site fulfillment network"
+      bullet: >-
+        , consolidating 4 disconnected tracking spreadsheets into one shared
+        dashboard and cutting order cycle time from 26 to 15 hours.
+      source_facts: [fo_network_redesign]
+      themes: [operating_model, process_improvement, cross_functional, performance_tracking]
+      metrics: ["3 fulfillment sites", "26 to 15 hour cycle time", "4 spreadsheets to 1 dashboard"]
+      pinned: false
+
+    - id: fo_bullet_vendor_consolidation
+      title: "Vendor Consolidation and Cost Reduction"
+      label: "Consolidated shipping-carrier relationships from 5 regional vendors to 2 national carriers"
+      bullet: >-
+        , renegotiating contract terms directly and cutting per-shipment
+        cost by 12%.
+      source_facts: [fo_vendor_consolidation]
+      themes: [cost_optimization, vendor_management, execution]
+      metrics: ["5 vendors to 2", "12% cost reduction"]
+      pinned: false
+
+    - id: fo_bullet_staffing_model
+      title: "Seasonal Staffing Model Redesign"
+      label: "Rebuilt seasonal staffing model against 3 years of historical demand data"
+      bullet: >-
+        , replacing a flat headcount ramp and cutting late-season overtime
+        spend by 18%.
+      source_facts: [fo_staffing_model]
+      themes: [workforce_planning, cost_optimization, data_analysis]
+      metrics: ["3 years of demand data", "18% overtime reduction"]
+      pinned: false
+
+    - id: fo_bullet_quality_escalation
+      title: "Defect Escalation Process"
+      label: "Built a 2-tier defect escalation process with a 24-hour site-level SLA"
+      bullet: >-
+        , cutting average complaint resolution time from 6 days to under 2.
+      source_facts: [fo_quality_escalation]
+      themes: [process_improvement, governance, customer_experience]
+      metrics: ["6 days to under 2 days"]
+      pinned: false
+
+    - id: fo_bullet_returns_workflow
+      title: "Returns Processing Workflow"
+      label: "Redesigned returns intake to separate restockable items at first touch"
+      bullet: >-
+        , cutting restockable-item turnaround from 5 days to 2.
+      source_facts: [fo_returns_workflow]
+      themes: [workflow_design, process_improvement]
+      metrics: ["5 to 2 day turnaround"]
+      pinned: false
+
+    - id: fo_bullet_new_site_launch
+      title: "New Site Launch Playbook"
+      label: "Wrote the operating playbook used to open the network's 3rd fulfillment site"
+      bullet: >-
+        , reaching target throughput 3 weeks faster than the prior site launch.
+      source_facts: [fo_new_site_launch]
+      themes: [operating_model, execution, planning]
+      metrics: ["3 weeks faster ramp"]
+      pinned: false
+
+  program_coordination:
+    - id: pc_bullet_stakeholder_alignment
+      title: "Cross-Functional Program Alignment"
+      label: "Coordinated a 6-month systems migration across clinical, operations, and finance teams"
+      bullet: >-
+        , cutting blocker resolution time from ~2 weeks to ~4 days via a
+        shared reporting format and biweekly steering reviews.
+      source_facts: [pc_stakeholder_alignment]
+      themes: [stakeholder_alignment, cross_functional, execution, program_management]
+      metrics: ["6-month program", "3 stakeholder groups", "2 weeks to 4 days"]
+      pinned: false
+
+    - id: pc_bullet_reporting_cadence
+      title: "Executive Reporting Cadence"
+      label: "Built a monthly program-health report for senior leadership"
+      bullet: >-
+        using a red/yellow/green status model with a named owner per workstream.
+      source_facts: [pc_reporting_cadence]
+      themes: [operating_cadence, governance, execution_framework]
+      metrics: []
+      pinned: false
+
+    - id: pc_bullet_vendor_onboarding
+      title: "Clinical Systems Vendor Onboarding"
+      label: "Managed onboarding of a new clinical scheduling vendor across 4 regional clinics"
+      bullet: >-
+        , building the training rollout and go-live checklist with zero missed go-live dates.
+      source_facts: [pc_vendor_onboarding]
+      themes: [vendor_management, execution, planning]
+      metrics: ["4 clinics", "zero missed go-lives"]
+      pinned: false
+
+    - id: pc_bullet_budget_tracking
+      title: "Program Budget Tracking"
+      label: "Owned budget tracking for a $340K systems migration program"
+      bullet: >-
+        , flagging a vendor overage 6 weeks before it would have exceeded approval.
+      source_facts: [pc_budget_tracking]
+      themes: [financial_modeling, risk_management, performance_tracking]
+      metrics: ["$340K budget", "6 weeks early"]
+      pinned: false
+
+    - id: pc_bullet_risk_register
+      title: "Program Risk Register"
+      label: "Introduced a formal risk register reviewed at every biweekly steering meeting"
+      bullet: >-
+        with an assigned owner per risk, closing the program's early-warning gap.
+      source_facts: [pc_risk_register]
+      themes: [risk_management, governance, planning]
+      metrics: []
+      pinned: false
+
+    - id: pc_bullet_new_hire_onboarding
+      title: "Program-Team Onboarding Redesign"
+      label: "Redesigned program-team onboarding with a structured 2-week ramp plan and named mentor"
+      bullet: >-
+        , cutting time to independent contribution from 6 weeks to 3.
+      source_facts: [pc_new_hire_onboarding]
+      themes: [workforce_planning, execution, process_improvement]
+      metrics: ["6 weeks to 3 weeks"]
+      pinned: false
+
+  analytics_projects:
+    - id: ap_bullet_shift_automation
+      title: "Shift-Scheduling Automation Tool"
+      label: "Built a self-taught scheduling automation tool replacing a manual weekly spreadsheet"
+      bullet: >-
+        , cutting weekly scheduling time from ~5 hours to ~45 minutes.
+      source_facts: [ap_shift_automation]
+      themes: [process_improvement, self_directed, workflow_design]
+      metrics: ["~5 hours to ~45 minutes"]
+      pinned: false
+
+    - id: ap_bullet_tableau_dashboards
+      title: "Self-Taught Operations Dashboards"
+      label: "Built 3 self-taught Tableau dashboards tracking throughput, defect rate, and staffing variance"
+      bullet: >-
+        , now in active use by the team.
+      source_facts: [ap_tableau_dashboards]
+      themes: [data_analysis, self_directed, performance_tracking]
+      metrics: ["3 dashboards"]
+      pinned: false
+
+    - id: ap_bullet_sql_fundamentals
+      title: "SQL Self-Study for Operational Queries"
+      label: "Self-taught SQL fundamentals to query the fulfillment order database directly"
+      bullet: >-
+        , applied to the staffing model and returns workflow projects above.
+      source_facts: [ap_sql_fundamentals]
+      themes: [data_analysis, self_directed]
+      metrics: []
+      pinned: false
+
+    - id: ap_bullet_small_business_support
+      title: "Small Business Inventory System"
+      label: "Built an informal inventory tracking system for a friend's small retail shop"
+      bullet: >-
+        , replacing a manual paper count with a shared reorder-point tracker.
+      source_facts: [ap_small_business_support]
+      themes: [self_directed, process_improvement]
+      metrics: []
+      pinned: false
+
+    - id: ap_bullet_budget_model
+      title: "Personal Financial Planning Model"
+      label: "Built a personal scenario-planning model comparing cost-of-living and savings runway"
+      bullet: >-
+        across 3 candidate relocation cities.
+      source_facts: [ap_budget_model]
+      themes: [financial_modeling, self_directed]
+      metrics: ["3 candidate cities"]
+      pinned: false
+
+    - id: ap_bullet_defect_dashboard_v2
+      title: "Defect-Tracking Dashboard Extension"
+      label: "Extended the defect dashboard to auto-flag threshold breaches"
+      bullet: >-
+        , cutting site-lead notification lag from ~4 days to same-day.
+      source_facts: [ap_defect_dashboard_v2]
+      themes: [data_analysis, self_directed, performance_tracking]
+      metrics: ["~4 days to same-day"]
+      pinned: false

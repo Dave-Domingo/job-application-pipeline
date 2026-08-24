@@ -1,0 +1,175 @@
+# config/resume_config.yaml
+# Chapter multipliers and slot constraints per role family.
+#
+# multiplier: 1.0-centered. Tilts competition between chapters — does not
+#   predetermine results. A strong bullet from a lower-weighted chapter can
+#   still beat a weak bullet from a higher-weighted chapter.
+# min_if_included: minimum bullets from this chapter when it is included.
+# max_bullets: maximum bullets from this chapter regardless of score.
+# include_threshold: minimum adjusted score of the chapter's best bullet for
+#   the chapter to appear at all. Overridden by required: true in chapter def.
+#
+# story_cluster max_per_cluster: how many bullets from the same story_cluster
+#   can appear on a single resume. Default 1.
+#
+# Last updated: 2026-07-06
+
+
+story_cluster_defaults:
+  max_per_cluster: 1
+
+
+chapter_multipliers:
+
+  ai_enablement:
+    ai_projects:
+      multiplier: 1.25
+      min_if_included: 2
+      max_bullets: 4
+      include_threshold: 60
+    franchise_ops:
+      multiplier: 1.00
+      min_if_included: 1
+      max_bullets: 3
+      include_threshold: 50
+    logistics:
+      multiplier: 0.85
+      min_if_included: 1
+      max_bullets: 2
+      include_threshold: 0
+
+  business_operations:
+    ai_projects:
+      multiplier: 0.90
+      min_if_included: 2
+      max_bullets: 2
+      include_threshold: 68
+    franchise_ops:
+      multiplier: 1.15
+      min_if_included: 3
+      max_bullets: 4
+      include_threshold: 50
+    logistics:
+      multiplier: 1.10
+      min_if_included: 2
+      max_bullets: 4
+      include_threshold: 0
+
+  strategy_and_operations:
+    ai_projects:
+      multiplier: 0.90
+      min_if_included: 2
+      max_bullets: 2
+      include_threshold: 68
+    franchise_ops:
+      multiplier: 1.10
+      min_if_included: 3
+      max_bullets: 4
+      include_threshold: 50
+    logistics:
+      multiplier: 1.15
+      min_if_included: 2
+      max_bullets: 4
+      include_threshold: 0
+
+  growth_operations:
+    ai_projects:
+      multiplier: 0.95
+      min_if_included: 1
+      max_bullets: 2
+      include_threshold: 65
+    franchise_ops:
+      multiplier: 1.20
+      min_if_included: 3
+      max_bullets: 5
+      include_threshold: 50
+    logistics:
+      multiplier: 0.90
+      min_if_included: 2
+      max_bullets: 3
+      include_threshold: 0
+
+  chief_of_staff:
+    ai_projects:
+      multiplier: 0.95
+      min_if_included: 1
+      max_bullets: 2
+      include_threshold: 65
+    franchise_ops:
+      multiplier: 1.05
+      min_if_included: 3
+      max_bullets: 4
+      include_threshold: 50
+    logistics:
+      multiplier: 1.10
+      min_if_included: 2
+      max_bullets: 4
+      include_threshold: 0
+
+  program_operations:
+    ai_projects:
+      multiplier: 0.90
+      min_if_included: 1
+      max_bullets: 2
+      include_threshold: 68
+    franchise_ops:
+      multiplier: 1.05
+      min_if_included: 3
+      max_bullets: 4
+      include_threshold: 50
+    logistics:
+      multiplier: 1.15
+      min_if_included: 2
+      max_bullets: 4
+      include_threshold: 0
+
+  defense_tech:
+    ai_projects:
+      multiplier: 0.80
+      min_if_included: 1
+      max_bullets: 2
+      include_threshold: 75
+    franchise_ops:
+      multiplier: 0.90
+      min_if_included: 2
+      max_bullets: 3
+      include_threshold: 50
+    logistics:
+      multiplier: 1.30
+      min_if_included: 3
+      max_bullets: 5
+      include_threshold: 0
+
+  health_tech:
+    ai_projects:
+      multiplier: 0.90
+      min_if_included: 1
+      max_bullets: 2
+      include_threshold: 65
+    franchise_ops:
+      multiplier: 1.10
+      min_if_included: 3
+      max_bullets: 4
+      include_threshold: 50
+    logistics:
+      multiplier: 1.05
+      min_if_included: 2
+      max_bullets: 4
+      include_threshold: 0
+
+  default:
+    ai_projects:
+      multiplier: 1.00
+      min_if_included: 2
+      max_bullets: 3
+      include_threshold: 65
+    franchise_ops:
+      multiplier: 1.00
+      min_if_included: 2
+      max_bullets: 4
+      include_threshold: 50
+    logistics:
+      multiplier: 1.00
+      min_if_included: 2
+      max_bullets: 4
+      include_threshold: 0

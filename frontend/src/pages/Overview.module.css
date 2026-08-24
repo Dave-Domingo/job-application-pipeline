@@ -1,0 +1,72 @@
+.statWarn {
+  border-color: #78350f;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.875rem;
+}
+
+.appCard {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.appCard:hover {
+  border-color: #6366f1;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cardCompany {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.roleChip {
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: #0f172a;
+  color: #6366f1;
+  border: 1px solid #312e81;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cardRole {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.cardBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+}
+
+.pipelineStatus {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.salary {
+  font-size: 0.75rem;
+  color: #6366f1;
+}

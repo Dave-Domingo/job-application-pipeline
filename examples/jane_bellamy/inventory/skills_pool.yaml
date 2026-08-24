@@ -1,0 +1,203 @@
+# examples/jane_bellamy/inventory/skills_pool.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+# 16 skills, same above-the-cutoff calibration as Joe's file.
+
+skills:
+
+  - display_phrase: "Clinical Workflow & Protocol Design"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [clinical workflow, protocol design, triage, process improvement]
+    baseline_by_family:
+      veterinary_operations: 0.25
+      veterinary_clinical_care: 0.25
+    evidence_level: strong
+    justification: "Redesigned surgical scheduling, intake triage, and recovery monitoring protocols across two employers."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Surgical Scheduling & Case Coordination"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [surgical scheduling, case coordination, pre-op, prep workflow]
+    baseline_by_family:
+      veterinary_operations: 0.25
+    evidence_level: strong
+    justification: "Redesigned surgical scheduling workflow, cutting unfilled slots from 1.5 to 0.4 per week."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Client Communication & Crisis Support"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [client communication, crisis communication, end of life, discharge]
+    baseline_by_family:
+      veterinary_clinical_care: 0.25
+      veterinary_operations: 0.15
+    evidence_level: strong
+    justification: "Supported client communication during high-stress emergency and end-of-life situations; redesigned discharge communication."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Controlled Substance Compliance & Audit Readiness"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [compliance, controlled substance, audit, dea, logging]
+    baseline_by_family:
+      veterinary_operations: 0.20
+      veterinary_clinical_care: 0.15
+    evidence_level: strong
+    justification: "Rebuilt controlled-substance logging and supported 2 compliance reviews, both passed without findings."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Emergency Triage & Prioritization"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [triage, emergency, prioritization, acuity]
+    baseline_by_family:
+      veterinary_clinical_care: 0.25
+    evidence_level: strong
+    justification: "Applied a formal 5-level triage protocol across a nightly caseload of 12-18 patients."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "New-Staff Onboarding & Training Design"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [onboarding, training, preceptor, ramp plan]
+    baseline_by_family:
+      veterinary_operations: 0.15
+    evidence_level: moderate
+    justification: "Built a structured 3-week onboarding program, cutting time to independent coverage from 8 to 5 weeks."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Referring-Provider Coordination"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [referring vet, handoff, case summary, coordination]
+    baseline_by_family:
+      veterinary_clinical_care: 0.15
+    evidence_level: moderate
+    justification: "Built a standardized case-summary handoff format adopted center-wide."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Diagnostic Imaging Support"
+    user_id: jane_bellamy
+    skill_type: domain
+    tags: [radiograph, diagnostic imaging, positioning]
+    baseline_by_family:
+      veterinary_clinical_care: 0.15
+    evidence_level: moderate
+    justification: "Provided imaging support and trained 3 newer technicians on positioning protocol."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Event & Volunteer Coordination"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [event coordination, volunteer management, community outreach]
+    baseline_by_family: {}
+    evidence_level: moderate
+    justification: "Coordinated 4 wellness-day events and 3 spay/neuter outreach events with a regional nonprofit."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Post-Op Client Education Development"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [client education, discharge materials, patient handouts]
+    baseline_by_family: {}
+    evidence_level: moderate
+    justification: "Developed 6 procedure-specific post-op handouts adopted practice-wide."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Inventory & Reorder-Point System Design"
+    user_id: jane_bellamy
+    skill_type: technical
+    tags: [inventory, reorder point, supply tracking, self-taught]
+    baseline_by_family:
+      veterinary_operations: 0.10
+    evidence_level: moderate
+    justification: "Built a self-taught reorder-point system, eliminating documented supply shortages for a year."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Recovery Protocol & Risk-Tiered Monitoring"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [recovery monitoring, vitals, post-surgical, risk tier]
+    baseline_by_family: {}
+    evidence_level: light
+    justification: "Drafted a risk-tiered vitals-check checklist adopted as the recovery-room standard."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Night-Shift Handoff & Continuity Design"
+    user_id: jane_bellamy
+    skill_type: method
+    tags: [handoff, shift continuity, case status]
+    baseline_by_family: {}
+    evidence_level: light
+    justification: "Redesigned night-shift handoff, eliminating documented information gaps for 6 months."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  # --- Developing-level hooks: the deliberate forbidden-claims tension,
+  # same pattern as Joe's Tableau/SQL entries — real, self-taught or
+  # in-progress, not yet a formal credential or professional-level claim.
+
+  - display_phrase: "Practice Management Software Administration"
+    user_id: jane_bellamy
+    skill_type: tool
+    tags: [practice management software, scheduling software, configuration]
+    baseline_by_family: {}
+    evidence_level: light
+    justification: "Self-taught platform configuration after the prior administrator left; not a formal IT role."
+    claim_boundary: "Does not cover formal IT administration or software engineering."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Veterinary Technician Specialist Track (Emergency & Critical Care)"
+    user_id: jane_bellamy
+    skill_type: domain
+    tags: [vts, emergency critical care, specialist credential]
+    baseline_by_family:
+      veterinary_clinical_care: 0.10
+    evidence_level: light
+    justification: "Case-log hours completed; examination stage in progress. Not yet certified."
+    claim_boundary: "Not a completed VTS certification — case-log hours done, exam stage in progress."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  # --- Retired example: governance mechanism demonstration.
+
+  - display_phrase: "Boarding & Grooming Front-Desk Operations"
+    user_id: jane_bellamy
+    skill_type: domain
+    tags: [boarding, grooming, front desk]
+    baseline_by_family: {}
+    evidence_level: light
+    justification: "Early-career front-desk exposure at a boarding facility, no longer current — kept for record, not resume-eligible."
+    resume_safe: false
+    active: false
+    entry_origin: manual

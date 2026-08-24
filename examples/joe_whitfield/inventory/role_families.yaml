@@ -1,0 +1,137 @@
+# examples/joe_whitfield/inventory/role_families.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+#
+# Role family classification config, scaled to 2 families instead of
+# production's fuller set — enough to show real classification/weighting
+# behavior without replicating the entire taxonomy. Note the negative_keywords
+# below are deliberately different from Joe's real file for the same
+# family name: Joe excludes "warehouse"/"supply chain only" because he has
+# no real fulfillment-center background and doesn't want to be misclassified
+# into roles he's not qualified for. Joe's actual background IS fulfillment
+# operations, so those terms are appropriate anchors for him, not exclusions
+# — role-family config is calibrated per person, not a shared template.
+
+classification_rules:
+  min_anchor_matches: 1
+  broad_keywords_cannot_classify_alone: true
+  min_weighted_score_for_classification: 70
+  ambiguous_threshold: 15
+
+field_weights:
+  job_title: 3
+  first_25pct_of_jd: 2
+  requirements_section: 2
+  generic_body_text: 1
+
+default_retrieval_weights:
+  high_confidence_parent:
+    parent_family_blocks: 70
+    sub_family_blocks: 30
+  medium_confidence_parent:
+    parent_family_blocks: 60
+    sub_family_blocks: 40
+  ambiguous:
+    parent_family_blocks: 50
+    sub_family_blocks: 50
+
+# ==============================================================================
+# PARENT FAMILY 1: BUSINESS / FULFILLMENT OPERATIONS
+# ==============================================================================
+
+business_operations:
+  type: parent
+  priority: 1
+  persona_group: bizops
+  preferred_themes:
+    - operating_model
+    - process_improvement
+    - performance_tracking
+    - cost_optimization
+  profile_themes:
+    - operations management
+    - process redesign
+    - workforce planning
+    - vendor coordination
+  fit_boost: 10
+  description: >
+    Core target family. Operations leader who redesigns workflows,
+    manages vendor relationships, and improves throughput under real
+    volume/cost constraints.
+  positioning: >
+    Emphasize the fulfillment-network throughput redesign, vendor
+    consolidation, and staffing-model work as proof points.
+
+  anchor_keywords:
+    - operations manager
+    - senior operations manager
+    - fulfillment operations
+    - supply chain operations
+    - operations lead
+
+  support_keywords:
+    - process improvement
+    - throughput
+    - workflow redesign
+    - vendor management
+    - cost reduction
+    - staffing model
+    - operating cadence
+    - quality escalation
+
+  negative_keywords:
+    - entry level
+    - forklift certification required
+    - CDL required
+    - overnight shift only
+
+  screen_risk_keywords:
+    - Six Sigma Black Belt required
+    - certified Lean practitioner required
+
+# ==============================================================================
+# PARENT FAMILY 2: PROGRAM / CROSS-FUNCTIONAL OPERATIONS
+# ==============================================================================
+
+program_operations:
+  type: parent
+  priority: 2
+  persona_group: bizops
+  preferred_themes:
+    - stakeholder_alignment
+    - cross_functional
+    - risk_management
+    - program_management
+  profile_themes:
+    - program coordination
+    - cross-functional stakeholder management
+    - budget/risk tracking
+  fit_boost: 8
+  description: >
+    Cross-functional program management — coordinating clinical,
+    operations, and finance stakeholders toward a shared delivery
+    timeline.
+  positioning: >
+    Emphasize the systems-migration coordination, budget tracking, and
+    risk-register work as proof points.
+
+  anchor_keywords:
+    - program manager
+    - program coordinator
+    - cross-functional program management
+
+  support_keywords:
+    - stakeholder alignment
+    - program governance
+    - risk register
+    - budget tracking
+    - vendor onboarding
+    - steering committee
+
+  negative_keywords:
+    - project management certification required
+    - PMP required
+
+  screen_risk_keywords:
+    - PMP certification required
+    - Scrum Master certification required

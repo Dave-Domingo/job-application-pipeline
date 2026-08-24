@@ -1,0 +1,227 @@
+# examples/joe_whitfield/inventory/skills_pool.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+#
+# 16 skills, deliberately more than the pipeline's real top-8-per-resume cutoff
+# (pipeline/resume_writer.py FORMAT_CONTRACT["skills_max_groups"]) so scoring
+# actually has to exclude real, legitimate candidates for a given JD — the
+# "scored, didn't make this JD's top 8" bucket in the Skills Compare drawer
+# needs real content, not an empty list.
+#
+# Schema mirrors production exactly:
+#   display_phrase:    Resume-facing text.
+#   skill_type:        method | tool | technical | domain
+#   tags:              Lowercase keywords for deterministic JD/bullet matching.
+#   baseline_by_family: Role-family-aware floor scores.
+#   evidence_level:    strong | moderate | light — how well-evidenced the
+#                       claim is, distinct from outcome_tier (facts/bullets).
+#   resume_safe / active: governance flags — false = excluded from output.
+skills:
+
+  - display_phrase: "Operating Cadence Design"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [operating cadence, reporting cadence, huddle, governance, rhythm]
+    baseline_by_family:
+      business_operations: 0.25
+      strategy_and_operations: 0.25
+      chief_of_staff: 0.25
+      program_operations: 0.20
+    evidence_level: strong
+    justification: "3 fulfillment sites moved to a shared weekly cadence; monthly program-health reporting built and sustained at Redwood."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Cross-Functional Program Coordination"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [cross-functional, stakeholder alignment, program management, coordination]
+    baseline_by_family:
+      program_operations: 0.30
+      strategy_and_operations: 0.20
+      chief_of_staff: 0.25
+    evidence_level: strong
+    justification: "Coordinated a 6-month systems migration across clinical, operations, and finance stakeholders."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Process Redesign & Throughput Improvement"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [process improvement, throughput, workflow redesign, cycle time]
+    baseline_by_family:
+      business_operations: 0.30
+      strategy_and_operations: 0.20
+    evidence_level: strong
+    justification: "Redesigned multi-site pick-pack workflow, cutting order cycle time nearly in half."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Executive Reporting & Status Communication"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [executive reporting, status reporting, red yellow green, kpi]
+    baseline_by_family:
+      chief_of_staff: 0.30
+      program_operations: 0.20
+    evidence_level: strong
+    justification: "Built and sustained a monthly program-health report distributed to senior leadership."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Vendor Management & Contract Negotiation"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [vendor management, contract negotiation, cost reduction, procurement]
+    baseline_by_family:
+      business_operations: 0.20
+    evidence_level: moderate
+    justification: "Consolidated 5 shipping vendors to 2 and negotiated terms directly; managed a 4-clinic vendor onboarding."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Workforce & Staffing Model Design"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [staffing model, workforce planning, seasonal demand, headcount]
+    baseline_by_family:
+      business_operations: 0.20
+    evidence_level: moderate
+    justification: "Rebuilt seasonal staffing model against 3 years of historical demand data."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Program Risk & Budget Governance"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [risk register, budget tracking, program governance, variance analysis]
+    baseline_by_family:
+      program_operations: 0.20
+      chief_of_staff: 0.15
+    evidence_level: moderate
+    justification: "Owned $340K program budget tracking and introduced a formal risk register."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Quality & Defect Escalation Design"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [quality, defect escalation, sla, customer complaints]
+    baseline_by_family:
+      business_operations: 0.15
+    evidence_level: moderate
+    justification: "Built a 2-tier defect escalation process cutting resolution time from 6 days to under 2."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "New-Site & Program Launch Playbooks"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [playbook, site launch, standard operating procedure, ramp plan]
+    baseline_by_family:
+      business_operations: 0.15
+      program_operations: 0.15
+    evidence_level: moderate
+    justification: "Wrote the operating playbook for the network's 3rd fulfillment site launch."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Process Automation & Scripting"
+    user_id: joe_whitfield
+    skill_type: technical
+    tags: [automation, scripting, self-taught, spreadsheet automation]
+    baseline_by_family:
+      business_operations: 0.10
+    evidence_level: moderate
+    justification: "Built a self-taught scheduling automation tool cutting weekly scheduling time by ~85%."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Onboarding & Ramp-Plan Design"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [onboarding, ramp plan, mentorship, time to contribution]
+    baseline_by_family:
+      program_operations: 0.10
+    evidence_level: light
+    justification: "Redesigned program-team onboarding, cutting time to independent contribution in half."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Financial Scenario Modeling"
+    user_id: joe_whitfield
+    skill_type: method
+    tags: [scenario modeling, financial planning, cost of living, spreadsheet model]
+    baseline_by_family: {}
+    evidence_level: light
+    justification: "Personal scenario-planning model comparing relocation options — self-use, not professional FP&A."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "Returns & Reverse-Logistics Workflow Design"
+    user_id: joe_whitfield
+    skill_type: domain
+    tags: [returns processing, reverse logistics, inventory workflow]
+    baseline_by_family:
+      business_operations: 0.10
+    evidence_level: light
+    justification: "Redesigned returns intake sorting, cutting restockable-item turnaround from 5 days to 2."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  # --- Developing-level tool skills: the deliberate forbidden-claims hook.
+  # These are real, self-taught, and in active use — but not enterprise BI
+  # ownership. forbidden_claims.yaml blocks "Tableau expert"/"advanced SQL"
+  # style claims and routes these to fundamentals-level phrasing instead,
+  # same governance pattern as the real config these examples are based on.
+
+  - display_phrase: "Tableau Fundamentals"
+    user_id: joe_whitfield
+    skill_type: tool
+    tags: [tableau, dashboards, data visualization]
+    baseline_by_family: {}
+    evidence_level: light
+    justification: "Self-taught; built 3 internal dashboards in active team use. Not certified, not an enterprise BI role."
+    claim_boundary: "Does not cover formal BI platform administration or enterprise dashboard ownership."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  - display_phrase: "SQL Fundamentals"
+    user_id: joe_whitfield
+    skill_type: tool
+    tags: [sql, database queries, reporting]
+    baseline_by_family: {}
+    evidence_level: light
+    justification: "Self-taught to query the fulfillment order database directly for ad hoc reporting."
+    claim_boundary: "Fundamentals-level, applied only — not database administration or advanced query optimization."
+    resume_safe: true
+    active: true
+    entry_origin: manual
+
+  # --- Retired example: shows the active/inactive governance mechanism.
+  # Not shown on any resume regardless of score.
+
+  - display_phrase: "Retail Point-of-Sale Systems"
+    user_id: joe_whitfield
+    skill_type: tool
+    tags: [pos, retail]
+    baseline_by_family: {}
+    evidence_level: light
+    justification: "Brief early-career exposure, no longer current — kept for record, not resume-eligible."
+    resume_safe: false
+    active: false
+    entry_origin: manual

@@ -1,0 +1,122 @@
+# examples/jane_bellamy/inventory/role_families.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+# 2 families, same scaled-down calibration as Joe's file, veterinary domain.
+
+classification_rules:
+  min_anchor_matches: 1
+  broad_keywords_cannot_classify_alone: true
+  min_weighted_score_for_classification: 70
+  ambiguous_threshold: 15
+
+field_weights:
+  job_title: 3
+  first_25pct_of_jd: 2
+  requirements_section: 2
+  generic_body_text: 1
+
+default_retrieval_weights:
+  high_confidence_parent:
+    parent_family_blocks: 70
+    sub_family_blocks: 30
+  medium_confidence_parent:
+    parent_family_blocks: 60
+    sub_family_blocks: 40
+  ambiguous:
+    parent_family_blocks: 50
+    sub_family_blocks: 50
+
+# ==============================================================================
+# PARENT FAMILY 1: VETERINARY CLINICAL OPERATIONS
+# ==============================================================================
+
+veterinary_operations:
+  type: parent
+  priority: 1
+  persona_group: vetclinical
+  preferred_themes:
+    - clinical_workflow
+    - process_improvement
+    - compliance
+    - workforce_planning
+  profile_themes:
+    - surgical scheduling
+    - controlled-substance compliance
+    - onboarding and training
+    - inventory systems
+  fit_boost: 10
+  description: >
+    Core target family. General-practice technician role emphasizing
+    workflow design, compliance discipline, and operational systems
+    beyond direct patient care.
+  positioning: >
+    Emphasize the surgical scheduling redesign, controlled-substance
+    tracking, and onboarding program as proof points.
+
+  anchor_keywords:
+    - veterinary technician
+    - senior veterinary technician
+    - veterinary operations
+    - practice manager
+
+  support_keywords:
+    - surgical scheduling
+    - controlled substance
+    - onboarding
+    - inventory
+    - triage protocol
+    - client communication
+
+  negative_keywords:
+    - kennel attendant
+    - grooming only
+    - front desk receptionist only
+
+  screen_risk_keywords:
+    - DVM required
+    - veterinarian license required
+
+# ==============================================================================
+# PARENT FAMILY 2: VETERINARY EMERGENCY & SPECIALTY CARE
+# ==============================================================================
+
+veterinary_clinical_care:
+  type: parent
+  priority: 2
+  persona_group: vetclinical
+  preferred_themes:
+    - clinical_workflow
+    - risk_management
+    - client_communication
+    - stakeholder_alignment
+  profile_themes:
+    - emergency triage
+    - diagnostic imaging
+    - crisis communication
+    - referring-provider coordination
+  fit_boost: 8
+  description: >
+    Emergency and specialty-care technician work — high-acuity triage,
+    diagnostic support, and crisis-communication under time pressure.
+  positioning: >
+    Emphasize the emergency triage protocol application, night-shift
+    handoff redesign, and crisis-communication work as proof points.
+
+  anchor_keywords:
+    - emergency veterinary technician
+    - specialty veterinary technician
+    - ER veterinary technician
+
+  support_keywords:
+    - emergency triage
+    - diagnostic imaging
+    - referring veterinarian
+    - crisis communication
+    - critical care
+
+  negative_keywords:
+    - non-clinical administrative only
+
+  screen_risk_keywords:
+    - certified VTS required
+    - board-certified specialist required

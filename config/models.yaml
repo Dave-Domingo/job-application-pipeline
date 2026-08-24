@@ -1,0 +1,472 @@
+﻿# config/models.yaml
+# Model assignments for each pipeline node.
+# Uses LiteLLM provider/model string format.
+#
+# To swap a model, change the value here. No code changes needed.
+# All nodes read their model assignment from this file at runtime.
+#
+# Current status: STUB MODE
+# API keys are not yet configured. All nodes run as stubs.
+# To activate live model calls:
+#   1. Add API keys to .env
+#   2. Set stub_mode: false below
+#   3. Run pipeline normally
+#
+# Model string format: provider/model-name
+# Examples:
+#   anthropic/claude-sonnet-4-6
+#   openai/gpt-4o-mini
+#   google/gemini-2.5-flash-lite
+#
+# Last updated: 2026-06-09
+
+
+# ==============================================================================
+# PIPELINE MODE
+# ==============================================================================
+
+stub_mode: false
+stub_mode_note: >
+  When stub_mode is true, all nodes return placeholder output regardless
+  of model assignments below. Set to false only after API keys are
+  configured in .env and verified with scripts/check_config.py.
+
+
+# ==============================================================================
+# API KEY ENVIRONMENT VARIABLE NAMES
+# ==============================================================================
+# These are the .env variable names the pipeline will look for.
+# Do not put actual keys here. Keys go in .env only.
+
+api_keys:
+  anthropic: ANTHROPIC_API_KEY
+  openai: OPENAI_API_KEY
+  google: GEMINI_API_KEY
+  serpapi: SERPAPI_KEY
+
+
+# ==============================================================================
+# NODE MODEL ASSIGNMENTS
+# ==============================================================================
+
+nodes:
+
+  jd_parser:
+    model: gemini/gemini-2.5-flash-lite
+    reason: >
+      Cheap structured extraction. No creativity required.
+      Low cost per call is important since this runs on every job.
+    temperature: 0.1
+    max_tokens: 2000
+
+  jd_intake_extractor:
+    model: gemini/gemini-2.5-flash-lite
+    reason: >
+      Same cheap structured-extraction profile as jd_parser — runs at
+      intake time, before an application record exists, to pre-fill form
+      fields (company, title, salary, etc.) instead of requiring Joe to
+      type them by hand. One call per upload, low temperature since this
+      is extraction/estimation, not creative writing. No web-search
+      grounding involved (unlike company_research/salutation_research,
+      which stay on flash for that reason) - pure text extraction is
+      squarely flash-lite's intended lane.
+    reverted_2026_06_28: >
+      Switched back from gemini-2.5-flash to gemini-2.5-flash-lite
+      (Task #26) - the original switch (2026-06-25) was to dodge a
+      flash-lite provider outage, which has since resolved (confirmed
+      live). flash also hit its free-tier daily quota during this
+      session's heavy testing (20 req/day on the free tier - tighter
+      than the 250 this file previously documented; Google's limits
+      appear to have changed since that note was written), while
+      flash-lite has a separate, larger quota pool and was confirmed
+      working when flash was exhausted. Verified the two judgment-heavy
+      sub-tasks in this prompt (salary estimation, filename-vs-body-text
+      conflict resolution) still work correctly on flash-lite before
+      committing to this switch - see M81 commit for the real test cases.
+    temperature: 0.1
+    max_tokens: 1500
+
+  company_research:
+    model: gemini/gemini-2.5-flash-lite
+    reason: >
+      Genuine live retrieval via web_search_options grounding (verified
+      working — real citations in groundingChunks, not training-data
+      guessing).
+    reverted_2026_06_28: >
+      Switched from flash to flash-lite - the "grounding support on
+      flash-lite hasn't been verified" caveat this file used to carry
+      turned out to be just untested, not a real limitation. Verified
+      directly: a flash-lite call with web_search_options returned a
+      properly structured vertex_ai_grounding_metadata block with real
+      groundingChunks (a target company's own domain plus several real
+      news/press sources) and content referencing genuinely current,
+      recent events that couldn't come from training data alone - the same extraction
+      path pipeline/model_caller.py already relies on. Moved off flash
+      because flash's free-tier daily request cap (20/day, confirmed via
+      a live 429) was getting exhausted by normal use, while flash-lite
+      has a separate, much larger pool.
+    temperature: 0.2
+    max_tokens: 1500
+
+  salutation_research:
+    model: gemini/gemini-2.5-flash-lite
+    reason: >
+      Same grounding requirement as company_research - needs a real,
+      citable official source for a named hiring contact, not a
+      training-data guess. Low temperature since this is a verification
+      task (confirm or don't), not creative synthesis.
+    reverted_2026_06_28: >
+      Same reasoning and same verification as company_research above -
+      grounding confirmed working on flash-lite, moved off flash's
+      tighter free-tier quota.
+    temperature: 0.1
+    max_tokens: 800
+
+  fit_scorer:
+    model: gemini/gemini-2.5-flash-lite
+    reason: >
+      LLM-primary requirement coverage scoring. Gemini Flash-Lite handles
+      structured classification well at low cost.
+    temperature: 0.1
+    max_tokens: 2500
+
+  resume_writer:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Multi-constraint writing task: voice, density, source facts, forbidden
+      claims, formatting rules, and JD alignment must all be held simultaneously.
+      Claude handles constraint-heavy writing with less drift than alternatives.
+    temperature: 0.3
+    max_tokens: 3000
+    alternative: openai/gpt-4o
+
+  resume_profile_writer:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Small, isolated generation (2 sentences, 30-45 words) but still a
+      tight constraint-writing task - same model family as resume_writer
+      for consistency of voice between the profile and the bullets it
+      sits above.
+    temperature: 0.3
+    max_tokens: 300
+
+  opening_builder_style_b:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Same constraint-heavy writing profile as the full cover letter
+      writer, scoped to one paragraph with a tight ingredient payload
+      instead of the full application context — isolates the opening so
+      a bad result fails fast instead of contaminating a full draft.
+    temperature: 0.4
+    max_tokens: 600
+
+  opening_builder_style_d:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Same as opening_builder_style_b. Slightly higher temperature than
+      the full writer since this is producing one candidate among several
+      for Joe to choose from, not a single committed draft — more room
+      for stylistic variation across candidates is acceptable here.
+    temperature: 0.4
+    max_tokens: 600
+
+  cover_letter_template_classifier:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Stage 1 planning: Universal Template A-D selection
+      (internal design notes, not in this public copy, §10). Renamed 2026-07-27 from
+      cover_letter_planner — that name matched the old bizops spine/
+      proof-plan mechanism (two-pass thesis derivation, retired per the
+      subspec's §1.1) and was never updated when pipeline/
+      cover_letter_planning.py's classify_transition_shape() replaced it
+      with the current template classifier. The old entry had zero
+      callers (confirmed via grep) and node_name="cover_letter_template_
+      classifier" had no matching config entry at all — every real
+      cover-letter planning call failed with "No model config found."
+      Requires careful instruction-following against schematic v4.3 rules.
+    temperature: 0.2
+    max_tokens: 4000
+    alternative: openai/gpt-4o
+
+  cover_letter_writer:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Tone, structure, and voice matter. Same reasoning as resume writer.
+      3-3-3-2 structure enforcement and forbidden phrase checking require
+      careful instruction-following under stylistic constraints.
+    temperature: 0.3
+    max_tokens: 6000
+    alternative: openai/gpt-4o
+
+  cover_letter_semantic_audit:
+    model: gemini/gemini-2.5-flash
+    reason: >
+      Found missing live (2026-07-31) -- run_llm_semantic_audit
+      (pipeline/cover_letter_validation.py) has called this node since it
+      was written, but with no config entry the call always failed and
+      silently fell back to a false "clean" verdict -- the entire
+      judgment-based validation tier (paragraph structure, voice-register
+      rules, anything a personal schematic states that a string match
+      can't check) has never actually run, for any user, since this
+      mechanism was built. Same reasoning as independent_reviewer/
+      gap_reviewer: a genuinely separate model from whichever one wrote
+      the draft (cover_letter_writer, Sonnet), not that model grading its
+      own output.
+    temperature: 0.2
+    max_tokens: 6000
+    max_tokens_note: >
+      Raised twice after real live truncation (2026-07-31): 1500 cut off
+      at 214 chars, 3000 still cut off at 499 chars, both with no error
+      surfaced beyond a downstream JSONDecodeError. Consistent with
+      Gemini 2.5 Flash spending a large share of the budget on internal
+      reasoning before emitting visible output, and this prompt asking
+      it to reason over a materially longer/more complex ruleset
+      (universal + full personal schematic) than independent_reviewer's
+      simpler comparative-review task. 6000 matches cover_letter_writer's
+      own budget as a real, generous ceiling, not another incremental
+      guess -- verify the actual response is complete before assuming
+      this is sufficient.
+
+  ai_branch_proof1_generator:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Generates Proof 1 for the AI enablement branch. Single paragraph
+      (70-90 words), strict banned-pattern enforcement (em dash, semicolons,
+      "not A but B", colon reveals, triplets). Needs the same instruction-
+      following precision as cover_letter_writer under tighter word budget.
+    temperature: 0.3
+    max_tokens: 500
+
+  ai_close_move1_generator:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Generates the single opening sentence of the closing paragraph from the
+      company signal (25-40 words). Same banned-pattern constraints as the
+      rest of the AI branch letter. Low token budget since output is one sentence.
+    temperature: 0.3
+    max_tokens: 100
+
+  cover_letter_reviser:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Stage 5 revision from Joe's review responses. Same instruction-
+      following demands as cover_letter_writer (punctuation ban, gap-bridging
+      canonical block, replan detection) plus the added requirement of
+      correctly incorporating structured human feedback without drifting
+      from the approved proof_plan.
+    temperature: 0.3
+    max_tokens: 6000
+    alternative: openai/gpt-4o
+
+  custom_answer_writer:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Same instruction-following demands as cover_letter_writer (punctuation
+      ban, approved-claims boundary, length constraints) applied per-question
+      instead of per-letter. Claude's strength on nuanced writing under
+      constraints applies the same way here.
+    temperature: 0.3
+    max_tokens: 1200
+    alternative: openai/gpt-4o
+
+  gap_reviewer:
+    model: gemini/gemini-2.5-flash
+    reason: >
+      Independent critic that did not write the draft. Fresh eyes matter here.
+      Gemini as reviewer mirrors the manual workflow where Gemini provided
+      independent feedback on Draft 2 before GPT reconciled into Draft 3.
+    temperature: 0.2
+    max_tokens: 1500
+
+  independent_reviewer:
+    model: gemini/gemini-2.5-flash
+    reason: >
+      Same logic as gap_reviewer. Independent model acting as a critical
+      hiring manager. Should not be the same model that wrote the draft.
+    temperature: 0.2
+    max_tokens: 3000
+
+  factual_auditor:
+    model: openai/gpt-4o-mini
+    reason: >
+      Strict binary claim-by-claim verification. GPT tends to be more
+      literal and rule-following on structured checks than Claude, which
+      is more interpretive. Interpretive is good for writing, not for audit.
+    temperature: 0.0
+    max_tokens: 2000
+
+  reconciler:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Takes reviewer feedback and produces polished final copy. Nuanced
+      rewriting under constraints is where Claude performs best.
+    temperature: 0.3
+    max_tokens: 3000
+    alternative: openai/gpt-4o
+
+  self_serve_draft_entry:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Self-Serve Profile Agent Phase 2 (2A) — drafts a structured fact
+      (title/verified_facts/mechanism_arc/narrative_anchor/themes/
+      theme_rationale) from a user's raw free-text idea in one call.
+      Same constraint-heavy judgment-writing profile as
+      agentic_chat_inventory_intake, and reuses its exact structured-
+      output approach (response_format, additionalProperties: false on
+      every object node, all fields required-but-nullable) — the same
+      real lessons from that node's own live testing, not re-derived.
+    temperature: 0.3
+    max_tokens: 1500
+
+  agentic_chat_inventory_intake:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Phase 6 Stage 2's inventory-extraction chat (internal design notes (not in this public copy)
+      §5.1, internal design notes (not in this public copy) §3). Constraint-heavy
+      judgment writing, same profile as cover_letter_writer/resume_writer —
+      deciding what to propose next, whether material supports a section, and
+      producing content shaped to pass real inventory validation all need the
+      same instruction-following precision those writer nodes are tuned for.
+      Called with response_format (real structured output, verified live
+      against this exact model string — §5.1) so every turn is genuinely
+      shaped-correct, not just prompted to be.
+    max_tokens_note: >
+      Raised from 2000 to 3000 (2026-07-30) after a live run hit a real
+      truncated-JSON failure — narration plus a JSON-encoded
+      proposed_content string (§5.1's schema workaround) ran past 2000
+      tokens on an ordinary turn, not an edge case. resume_writer's 3000
+      baseline, not cover_letter_writer's 6000 — still single-turn/single-
+      section scoped, not a whole document.
+    temperature: 0.3
+    max_tokens: 3000
+
+  agentic_chat_schematic_builder:
+    model: anthropic/claude-sonnet-4-6
+    reason: >
+      Phase 6 Stage 3's schematic-building chat (internal design notes (not in this public copy)
+      §5, §7, §8; internal design notes (not in this public copy) §4). Same
+      constraint-heavy judgment-writing profile as agentic_chat_inventory_intake
+      and cover_letter_writer — deciding what to propose next per section,
+      whether raw material supports a section confidently enough to propose
+      vs. needing a clarify turn, and drafting personal-voice schematic prose
+      that stays inside the universal/personal boundary
+      (internal design notes (not in this public copy)) all need the same
+      instruction-following precision those writer nodes are tuned for.
+      Called with response_format, same real structured-output mechanism
+      proven live for agentic_chat_inventory_intake (§5.1) — not a separate
+      JSON-mode fallback.
+    temperature: 0.3
+    max_tokens: 3000
+
+  final_lint:
+    model: openai/gpt-4o-mini
+    reason: >
+      Deterministic Python checks run first. Model call is a fallback
+      for anything requiring judgment beyond rule-matching.
+      GPT mini for strict rule checking is the right call on cost and accuracy.
+    temperature: 0.0
+    max_tokens: 1000
+    note: >
+      Prefer deterministic Python checks over model calls wherever possible.
+      Model call is last resort for edge cases Python cannot catch.
+
+  inventory_llm_advisory:
+    model: openai/gpt-4o-mini
+    reason: >
+      Found missing live (2026-07-31, gap-response write-back testing) —
+      pipeline/master_update_applier.py's run_llm_advisory() has called
+      this node since it was written, but with no config entry the call
+      always failed and silently fell back to a false "clean, approved"
+      verdict — the entire Step 8 LLM advisory tier (contradiction,
+      supersession, claim_inflation, scope_mismatch, duplicate_content
+      detection on every inventory write, for every user) has never
+      actually run since this mechanism was built. Same reasoning as
+      final_lint/factual_auditor: strict, literal, structured-classification
+      check, not creative writing — GPT-mini is the right call here, matching
+      the model this function's own docstring always said it should use.
+    temperature: 0.0
+    max_tokens: 800
+    note: >
+      temperature_override/max_tokens_override are already pinned at the
+      call site (run_llm_advisory) — these fields document intent, the
+      call site's values are authoritative.
+
+
+# ==============================================================================
+# RETRIEVAL CONFIGURATION
+# ==============================================================================
+# retrieval_mode controls whether the retriever blends semantic (embedding-based)
+# scores with its deterministic keyword/theme scores.
+#
+#   deterministic          — V1 behavior, no API calls at retrieval time (default)
+#   hybrid_keyword_semantic — blends Gemini embeddings into the relevance score
+#
+# Switch to hybrid_keyword_semantic only after validating embedding quality on
+# a known application. The deterministic mode is the safe default for live runs.
+
+retrieval:
+  retrieval_mode: hybrid_keyword_semantic
+
+  embedder:
+    model: gemini/gemini-embedding-001
+    reason: >
+      Gemini native embedding model — no PyTorch dependency, no local download,
+      same API key as the rest of the Gemini nodes. gemini-embedding-001 is
+      the stable production embedding model (3072-dim), confirmed working via
+      litellm on 2026-07-02.
+    semantic_weight: 0.15
+    semantic_weight_note: >
+      Conservative blend: semantic contributes 15% of the total relevance score.
+      Keyword/theme signals still dominate so a bad embedding call degrades
+      gracefully rather than flipping retrieval order entirely.
+
+
+# ==============================================================================
+# BAKEOFF CONFIGURATION
+# ==============================================================================
+# When ready to run a model bakeoff, set bakeoff_mode: true and configure
+# the candidates below. The pipeline will run each node with all candidate
+# models and save outputs for comparison.
+# Do not enable until the stub pipeline is replaced with live nodes.
+
+bakeoff_mode: false
+
+bakeoff_candidates:
+  resume_writer:
+    - anthropic/claude-sonnet-4-6
+    - openai/gpt-4o
+    - google/gemini-2.5-pro
+  cover_letter_writer:
+    - anthropic/claude-sonnet-4-6
+    - openai/gpt-4o
+  reconciler:
+    - anthropic/claude-sonnet-4-6
+    - openai/gpt-4o
+
+
+# ==============================================================================
+# COST REFERENCE
+# ==============================================================================
+# Approximate pricing as of June 2026. Verify before heavy usage.
+# Costs are per million tokens (MTok) input / output.
+
+cost_reference:
+  anthropic_claude_sonnet_4_6:
+    input_per_mtok: 3.00
+    output_per_mtok: 15.00
+  openai_gpt_4o_mini:
+    input_per_mtok: 0.15
+    output_per_mtok: 0.60
+  openai_gpt_4o:
+    input_per_mtok: 2.50
+    output_per_mtok: 10.00
+  google_gemini_2_5_flash:
+    input_per_mtok: 0.30
+    output_per_mtok: 2.50
+  google_gemini_2_5_flash_lite:
+    input_per_mtok: 0.10
+    output_per_mtok: 0.40
+  note: >
+    Costs are estimates. Actual costs depend on prompt size, retries,
+    and whether cover letters and custom questions are generated.
+    Verify current pricing at provider documentation before purchase.

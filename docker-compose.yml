@@ -1,0 +1,50 @@
+﻿# Production compose — app + Caddy (reverse proxy, automatic HTTPS).
+# See internal design notes (not in this public copy) Section 3.2.
+#
+# The image is never built on the server that runs this file — build
+# locally (`docker compose build`), then ship the built image via
+# `docker save`/SSH/`docker load` and run `docker compose up` on the
+# server, which finds the already-loaded image and starts it without
+# triggering a rebuild.
+#
+# Secrets come from a real .env file created directly on the server
+# (never committed — see internal design notes (not in this public copy)'s security section).
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: job-pipeline-app:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./users:/app/users
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    env_file:
+      - .env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      # Caddy's own cert storage — must be a persistent volume, or every
+      # redeploy loses the Let's Encrypt certificate and re-requests a
+      # fresh one, risking Let's Encrypt's rate limit (5/week per domain).
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

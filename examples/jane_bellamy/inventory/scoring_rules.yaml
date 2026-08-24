@@ -1,0 +1,40 @@
+# examples/jane_bellamy/inventory/scoring_rules.yaml
+#
+# SYNTHETIC EXAMPLE DATA — see master_inventory.yaml for the persona note.
+
+salary_bands:
+  - label: near_disqualifying
+    min_salary: 0
+    max_salary: 44999
+    score: 10
+    note: Below floor. Only consider if strategic value is exceptional.
+
+  - label: resume_builder
+    min_salary: 45000
+    max_salary: 51999
+    score: 35
+    note: Acceptable floor. Low score reflects compensation sacrifice.
+
+  - label: acceptable
+    min_salary: 52000
+    max_salary: 61999
+    score: 60
+    note: Comfortable minimum range.
+
+  - label: good
+    min_salary: 62000
+    max_salary: 71999
+    score: 80
+    note: Good compensation for target roles.
+
+  - label: strong
+    min_salary: 72000
+    max_salary: 84999
+    score: 90
+    note: Strong compensation.
+
+  - label: excellent
+    min_salary: 85000
+    max_salary: 999999
+    score: 100
+    note: Excellent compensation.
